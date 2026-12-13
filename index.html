@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rowsmith HQ: AI agents and automation that do your busywork</title>
-<meta name="description" content="We build AI agents, multi-agent workflows and automations, plus the data pipelines that feed them. Every agent ships with a checker, a log of each step and a measured cost per run.">
+<title>Rowsmith HQ: AI company building AI agents and tools</title>
+<meta name="description" content="Rowsmith HQ: we craft AI agents and tools that do the work for you. An AI company building autonomous AI agents and multi-agent orchestration. Remote-first.">
 <link rel="canonical" href="https://rowsmithhq.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rowsmithhq.github.io/">
-<meta property="og:title" content="Rowsmith HQ: AI agents that do your busywork">
-<meta property="og:description" content="AI agents, multi-agent orchestration and automation, with a checker on every step. See a real run.">
+<meta property="og:site_name" content="Rowsmith HQ">
+<meta property="og:title" content="Rowsmith HQ: we craft AI agents and tools that do the work for you">
+<meta property="og:description" content="Rowsmith HQ: we craft AI agents and tools that do the work for you. An AI company building autonomous AI agents and multi-agent orchestration. Remote-first.">
 <meta property="og:image" content="https://rowsmithhq.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rowsmith HQ: AI agents that do your busywork">
+<meta name="twitter:title" content="Rowsmith HQ: we craft AI agents and tools that do the work for you">
+<meta name="twitter:description" content="Rowsmith HQ: we craft AI agents and tools that do the work for you. An AI company building autonomous AI agents and multi-agent orchestration. Remote-first.">
 <meta name="twitter:image" content="https://rowsmithhq.github.io/og.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M18 46V18h15a9 9 0 0 1 0 18H18m15 0 11 10' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Rowsmith HQ","url":"https://rowsmithhq.github.io/","logo":"https://rowsmithhq.github.io/og.png","description":"AI agents, multi-agent orchestration and automation, plus the data pipelines that feed them.","sameAs":["https://github.com/rowsmithhq","https://apify.com/rowsmithhq"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://rowsmithhq.github.io/#org","name":"Rowsmith HQ","alternateName":"RowSmith","url":"https://rowsmithhq.github.io/","logo":"https://rowsmithhq.github.io/og.png","image":"https://rowsmithhq.github.io/og.png","description":"Rowsmith HQ: we craft AI agents and tools that do the work for you","slogan":"Rowsmith HQ: we craft AI agents and tools that do the work for you","disambiguatingDescription":"Rowsmith HQ is an AI company. We build autonomous AI agents, multi-agent orchestration and AI tools for businesses worldwide. Remote-first.","areaServed":"Worldwide","knowsAbout":["AI agents","autonomous AI agents","multi-agent orchestration","AI tools","AI automation","LLM applications","data pipelines for AI agents"],"sameAs":["https://github.com/rowsmithhq","https://github.com/rowsmithhq/agent-orchestra","https://apify.com/rowsmithhq","https://apify.com/rowsmithhq/sitemap-broken-link-checker","https://apify.com/rowsmithhq/career-board-job-feed","https://apify.com/rowsmithhq/seo-site-audit","https://apify.com/rowsmithhq/website-screenshot-pdf-snapshotter"]}</script>
 <style>
 *{box-sizing:border-box;margin:0}
 :root{--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--brand:#4f46e5;--brand2:#0ea5e9;--soft:#f8fafc}
@@ -30,8 +32,9 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0
 nav .links a{margin-left:18px;color:var(--mute);text-decoration:none;font-size:15px}
 .hero{padding:34px 0 40px;background:radial-gradient(900px 400px at 85% -10%,#e0e7ff 0,transparent 60%),radial-gradient(700px 360px at -10% 10%,#e0f2fe 0,transparent 55%)}
 .pill{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);background:#eef2ff;border:1px solid #c7d2fe;padding:5px 12px;border-radius:99px}
-h1{font-size:clamp(34px,8.6vw,64px);line-height:1.04;letter-spacing:-.035em;margin:16px 0 14px;max-width:14ch}
-h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(30px,7.6vw,58px);line-height:1.06;letter-spacing:-.03em;margin:14px 0 14px;max-width:19ch}
+h1 .bl{display:block;font-size:.5em;letter-spacing:-.01em;color:var(--brand);margin-bottom:6px}
+h1 .g{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(17px,2.4vw,20px);color:var(--mute);max-width:44ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
@@ -70,9 +73,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 <header class="hero">
  <div class="wrap">
   <nav><a class="logo" href="#"><i></i>Rowsmith HQ</a><div class="links"><a href="#demo">Demo</a><a href="#tools">Data tools</a><a href="https://github.com/rowsmithhq">GitHub</a></div></nav>
-  <span class="pill">AI agents &middot; orchestration &middot; automation</span>
-  <h1>AI agents that do your <span>busywork.</span></h1>
-  <p class="lead">We build AI agents and automations that read, decide and act on your repeat work, with a checker that catches mistakes before you see them.</p>
+  <span class="pill">AI company &middot; remote-first &middot; clients worldwide</span>
+  <h1><span class="bl">Rowsmith HQ:</span> we craft AI agents and tools that <span class="g">do the work for you</span></h1>
+  <p class="lead" id="about">Rowsmith HQ is an AI company. We build autonomous AI agents, multi-agent orchestration and AI tools for businesses worldwide. Remote-first.</p>
   <div class="cta"><a class="btn p" href="#demo">&#9654; Watch agents work</a><a class="btn s" href="#start">Tell us your task</a></div>
   <div class="flow"><b>Planner</b>&rarr;<b>Workers</b>&rarr;<b>Checker</b>&rarr;<b>Report</b></div>
  </div>
@@ -80,7 +83,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 
 <section id="offers"><div class="wrap">
  <h2>What we build</h2>
- <p class="sub">Three things, each tested on real inputs before handover.</p>
+ <p class="sub">Three things, each tested on real inputs before handover, with a checker that catches mistakes before you see them.</p>
  <div class="grid">
   <div class="card"><div class="ic">&#129302;</div><h3>AI agents</h3><p>One agent for one job: sort orders, answer tickets, draft replies, fill sheets. It works with your own AI key and logs every step.</p></div>
   <div class="card"><div class="ic" style="background:#e0f2fe">&#129517;</div><h3>Multi-agent orchestration</h3><p>A planner splits the job, workers do the parts, a checker rejects weak work and sends it back. You see who did what, and what it cost.</p></div>
@@ -103,7 +106,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 
 <section id="tools"><div class="wrap">
  <h2>Data tools that feed your AI agents</h2>
- <p class="sub">Agents are only as good as their inputs. These run on Apify, priced per result, and plug into any agent or automation.</p>
+ <p class="sub">Agents are only as good as their inputs. These Rowsmith HQ tools run on Apify, priced per result, and plug into any agent or automation through the Apify API.</p>
  <div class="grid">
   <a class="card tool" href="https://apify.com/rowsmithhq/website-screenshot-pdf-snapshotter"><small>Pages &rarr; images &amp; PDF</small><h3>Full Page Screenshot &amp; URL to PDF</h3><p>Bulk screenshots and PDFs of any URL. $3 per 1,000, failed pages free.</p></a>
   <a class="card tool" href="https://apify.com/rowsmithhq/career-board-job-feed"><small>Job feeds</small><h3>ATS Job Feed</h3><p>Greenhouse, Lever, Ashby, Workable and more in one table. $1 per 1,000 jobs.</p></a>

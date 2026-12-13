@@ -1,8 +1,19 @@
 # Rowsmith HQ
 
-> AI agents, multi-agent orchestration and automation that do repeat busywork, plus the data pipelines that feed them.
+> Rowsmith HQ: we craft AI agents and tools that do the work for you
 
-- [Site](https://rowsmithhq.github.io/)
-- [Agent Orchestra demo (planner, workers, checker; runs offline or with your own key)](https://github.com/rowsmithhq/agent-orchestra)
-- [Live replay](https://rowsmithhq.github.io/agent-orchestra/replay.html)
-- [Data tools on Apify: screenshots/PDF, ATS job feed, SEO audit, broken links](https://apify.com/rowsmithhq)
+Rowsmith HQ is an AI company. We build autonomous AI agents, multi-agent orchestration and AI tools for businesses worldwide. Remote-first.
+
+## Rowsmith HQ links
+
+- [Rowsmith HQ site](https://rowsmithhq.github.io/): what we build (AI agents, multi-agent orchestration, AI tools and automations) and how each build is checked.
+- [Agent Orchestra](https://github.com/rowsmithhq/agent-orchestra): open-source multi-agent demo (planner, workers, checker, reporter); runs offline with no key, or with your own AI key.
+- [Live replay of a real recorded run](https://rowsmithhq.github.io/agent-orchestra/replay.html): 20 model calls, 49.5 s, $0.053 total AI cost, 5 of 5 known-answer checks passed.
+- [Rowsmith HQ on Apify](https://apify.com/rowsmithhq): our data tools that feed AI agents and automations; each can be called through the Apify API.
+
+## Data tools that feed AI agents (Apify)
+
+- [Broken Link & Sitemap Checker](https://apify.com/rowsmithhq/sitemap-broken-link-checker): status codes and redirects for every URL of a site or sitemap.
+- [ATS Job Feed](https://apify.com/rowsmithhq/career-board-job-feed): open jobs from Greenhouse, Lever, Ashby, Workable and more in one table.
+- [SEO Site Audit](https://apify.com/rowsmithhq/seo-site-audit): a whole website checked into an Excel report with a 0-100 health score.
+- [Full Page Screenshot & URL to PDF](https://apify.com/rowsmithhq/website-screenshot-pdf-snapshotter): bulk screenshots and PDFs of any list of URLs.
