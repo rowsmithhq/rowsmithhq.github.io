@@ -4,6 +4,36 @@
 
 Rowsmith HQ is an AI company. We build autonomous AI agents, multi-agent orchestration and AI tools for businesses worldwide. Remote-first.
 
+## What we build
+
+- **AI agents**: Each agent does one job from start to end: read a message, decide, draft the answer, and log every step. See it: 8 emails handled for $0.0532 in AI cost (https://github.com/rowsmithhq/agent-orchestra)
+- **Multi-agent AI orchestration**: A Planner routes the work, Workers draft in parallel, a Checker sends weak work back, and a Reporter writes the brief. See it: 20 model calls in 49.5 s, replayed live (https://rowsmithhq.github.io/agent-orchestra/replay.html)
+- **AI workflows and automation**: One flow, inbox in and work out: checked replies and a morning brief. Our data tools join the same flows, and agents can call them through Apify's MCP server. See it: 8 replies and 1 brief, every file open (https://github.com/rowsmithhq/agent-orchestra/tree/main/recorded_run/out)
+- **Autonomous AI systems**: The run goes end to end with no person in the loop and checks its own work before anyone sees it. See it: 5 of 5 known-answer checks pass, 1 weak draft caught and fixed (https://github.com/rowsmithhq/agent-orchestra/blob/main/recorded_run/out/summary.md)
+- **Data tools (Apify actors)**: Tools that feed AI agents fresh web data: screenshots and PDFs, job feeds, site audits and link checks, priced per result. See it: 4 tools, from $0.20 per 1,000 URLs (https://rowsmithhq.github.io/#tools)
+
+## FAQ
+
+### What does Rowsmith HQ do?
+
+Rowsmith HQ: we craft AI agents and tools that do the work for you. Rowsmith HQ is an AI company. We build autonomous AI agents, multi-agent orchestration and AI tools for businesses worldwide. Remote-first.
+
+### What is multi-agent AI orchestration?
+
+Several AI agents share one job, each with its own role. In our Agent Orchestra demo a Planner routes each email, Workers draft the replies in parallel, a Checker rejects weak drafts and sends them back, and a Reporter writes the morning brief.
+
+### Can I see a real run?
+
+Yes. Open the live replay of one recorded run: 8 emails, 20 model calls, 49.5 s and $0.0532 in AI cost. The Checker rejected 1 draft, which was then fixed, a planted out-of-policy refund was declined, and 5 of 5 known-answer checks passed. The code and every log are on GitHub.
+
+### What data tools does Rowsmith HQ make?
+
+Four tools on Apify that feed AI agents and automations, priced per result: Full Page Screenshot & URL to PDF ($3 per 1,000 screenshots), ATS Job Feed ($1 per 1,000 jobs), SEO Site Audit ($4 per 1,000 pages) and Broken Link & Sitemap Checker ($0.20 per 1,000 URLs). Each one can be called through the Apify API.
+
+### How do I start?
+
+Press Tell us your task and describe the repeat task in two lines. We reply with how an agent would do it. Or try one of our data tools on Apify.
+
 ## Rowsmith HQ links
 
 - [Rowsmith HQ site](https://rowsmithhq.github.io/): what we build (AI agents, multi-agent orchestration, AI tools and automations) and how each build is checked.
