@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rowsmith HQ: AI agents and automation that do your busywork</title>
+<meta name="description" content="We build AI agents, multi-agent workflows and automations, plus the data pipelines that feed them. Every agent ships with a checker, a log of each step and a measured cost per run.">
+<link rel="canonical" href="https://rowsmithhq.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rowsmithhq.github.io/">
+<meta property="og:title" content="Rowsmith HQ: AI agents that do your busywork">
+<meta property="og:description" content="AI agents, multi-agent orchestration and automation, with a checker on every step. See a real run.">
+<meta property="og:image" content="https://rowsmithhq.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rowsmith HQ: AI agents that do your busywork">
+<meta name="twitter:image" content="https://rowsmithhq.github.io/og.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M18 46V18h15a9 9 0 0 1 0 18H18m15 0 11 10' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Rowsmith HQ","url":"https://rowsmithhq.github.io/","logo":"https://rowsmithhq.github.io/og.png","description":"AI agents, multi-agent orchestration and automation, plus the data pipelines that feed them.","sameAs":["https://github.com/rowsmithhq","https://apify.com/rowsmithhq"]}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--brand:#4f46e5;--brand2:#0ea5e9;--soft:#f8fafc}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:inline-block}
+nav .links a{margin-left:18px;color:var(--mute);text-decoration:none;font-size:15px}
+.hero{padding:34px 0 40px;background:radial-gradient(900px 400px at 85% -10%,#e0e7ff 0,transparent 60%),radial-gradient(700px 360px at -10% 10%,#e0f2fe 0,transparent 55%)}
+.pill{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);background:#eef2ff;border:1px solid #c7d2fe;padding:5px 12px;border-radius:99px}
+h1{font-size:clamp(34px,8.6vw,64px);line-height:1.04;letter-spacing:-.035em;margin:16px 0 14px;max-width:14ch}
+h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.4vw,20px);color:var(--mute);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.p{background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(15,23,42,.18)}
+.btn.s{border:1.5px solid var(--line);background:#fff}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;font-size:13px;color:var(--mute)}
+.flow b{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:600;color:var(--ink)}
+section{padding:56px 0}
+h2{font-size:clamp(26px,5vw,38px);letter-spacing:-.03em;line-height:1.15;margin-bottom:10px}
+.sub{color:var(--mute);max-width:60ch;margin-bottom:26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff;min-width:0}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:12px;background:#eef2ff}
+.card h3{font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
+.card p{color:var(--mute);font-size:15px}
+.demo{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(15,23,42,.12);background:#0b1020}
+.shot img{display:block;width:100%;height:auto}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.fact b{display:block;font-size:24px;letter-spacing:-.02em}
+.fact span{font-size:13px;color:var(--mute)}
+.tool{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.tool small{color:var(--brand);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tool:hover{border-color:#c7d2fe}
+.how li{margin:0 0 10px 20px;color:var(--mute)}
+.how li b{color:var(--ink)}
+.end{text-align:center}
+.end .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+@media (max-width:560px){nav .links a:not(:last-child){display:none}.btn{flex:1 1 100%}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <nav><a class="logo" href="#"><i></i>Rowsmith HQ</a><div class="links"><a href="#demo">Demo</a><a href="#tools">Data tools</a><a href="https://github.com/rowsmithhq">GitHub</a></div></nav>
+  <span class="pill">AI agents &middot; orchestration &middot; automation</span>
+  <h1>AI agents that do your <span>busywork.</span></h1>
+  <p class="lead">We build AI agents and automations that read, decide and act on your repeat work, with a checker that catches mistakes before you see them.</p>
+  <div class="cta"><a class="btn p" href="#demo">&#9654; Watch agents work</a><a class="btn s" href="#start">Tell us your task</a></div>
+  <div class="flow"><b>Planner</b>&rarr;<b>Workers</b>&rarr;<b>Checker</b>&rarr;<b>Report</b></div>
+ </div>
+</header>
+
+<section id="offers"><div class="wrap">
+ <h2>What we build</h2>
+ <p class="sub">Three things, each tested on real inputs before handover.</p>
+ <div class="grid">
+  <div class="card"><div class="ic">&#129302;</div><h3>AI agents</h3><p>One agent for one job: sort orders, answer tickets, draft replies, fill sheets. It works with your own AI key and logs every step.</p></div>
+  <div class="card"><div class="ic" style="background:#e0f2fe">&#129517;</div><h3>Multi-agent orchestration</h3><p>A planner splits the job, workers do the parts, a checker rejects weak work and sends it back. You see who did what, and what it cost.</p></div>
+  <div class="card"><div class="ic" style="background:#dcfce7">&#9881;&#65039;</div><h3>Automation &amp; data pipelines</h3><p>Scheduled jobs and clean, fresh web data that feed your AI: pages, screenshots, PDFs, job feeds and site checks.</p></div>
+ </div>
+</div></section>
+
+<section id="demo" class="demo"><div class="wrap">
+ <h2>See it work: a real run, not a mock-up</h2>
+ <p class="sub">Agent Orchestra handles a support inbox: a planner reads each message, three workers draft answers, a checker rejects one weak draft and gets it fixed, a reporter writes the summary.</p>
+ <div class="shot"><img src="demo.gif" width="960" height="540" alt="Replay of the agents working: planner, workers, checker and reporter" loading="lazy"></div>
+ <div class="facts">
+  <div class="fact"><b>20</b><span>model calls in the recorded run</span></div>
+  <div class="fact"><b>49.5 s</b><span>start to finished report</span></div>
+  <div class="fact"><b>$0.053</b><span>total AI cost of that run</span></div>
+  <div class="fact"><b>5 / 5</b><span>known-answer checks passed</span></div>
+ </div>
+ <div class="cta"><a class="btn p" href="https://rowsmithhq.github.io/agent-orchestra/replay.html">Open the live replay</a><a class="btn s" href="https://github.com/rowsmithhq/agent-orchestra">Run it yourself (code)</a></div>
+</div></section>
+
+<section id="tools"><div class="wrap">
+ <h2>Data tools that feed your AI agents</h2>
+ <p class="sub">Agents are only as good as their inputs. These run on Apify, priced per result, and plug into any agent or automation.</p>
+ <div class="grid">
+  <a class="card tool" href="https://apify.com/rowsmithhq/website-screenshot-pdf-snapshotter"><small>Pages &rarr; images &amp; PDF</small><h3>Full Page Screenshot &amp; URL to PDF</h3><p>Bulk screenshots and PDFs of any URL. $3 per 1,000, failed pages free.</p></a>
+  <a class="card tool" href="https://apify.com/rowsmithhq/career-board-job-feed"><small>Job feeds</small><h3>ATS Job Feed</h3><p>Greenhouse, Lever, Ashby, Workable and more in one table. $1 per 1,000 jobs.</p></a>
+  <a class="card tool" href="https://apify.com/rowsmithhq/seo-site-audit"><small>Site audits</small><h3>SEO Site Audit</h3><p>A whole website checked into an Excel report with a 0-100 health score.</p></a>
+  <a class="card tool" href="https://apify.com/rowsmithhq/sitemap-broken-link-checker"><small>Link checks</small><h3>Broken Link &amp; Sitemap Checker</h3><p>Status codes and redirects for every URL. $0.20 per 1,000 URLs.</p></a>
+ </div>
+</div></section>
+
+<section class="demo"><div class="wrap">
+ <h2>How every build is made</h2>
+ <ol class="how">
+  <li><b>A checker on every step.</b> Work is reviewed by a second agent and sent back when it is wrong.</li>
+  <li><b>Tested on known answers.</b> Before handover it must pass cases where the right answer is already known.</li>
+  <li><b>Cost per run, measured.</b> You see the AI bill of each run, not a guess.</li>
+  <li><b>Your keys, your data.</b> It runs on your own AI account; nothing is locked to us.</li>
+ </ol>
+</div></section>
+
+<section id="start" class="end"><div class="wrap">
+ <h2>What should your agent do?</h2>
+ <p class="sub" style="margin:0 auto 6px">Describe the repeat task in two lines. We reply with how an agent would do it.</p>
+ <div class="cta"><a class="btn p" href="https://github.com/rowsmithhq/rowsmithhq.github.io/issues/new?title=Task%20for%20an%20agent&amp;body=What%20repeats%3A%0AHow%20often%3A%0AWhere%20the%20data%20lives%3A">Tell us your task</a><a class="btn s" href="https://apify.com/rowsmithhq">Try a data tool</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>&copy; 2026 Rowsmith HQ</span><span><a href="https://github.com/rowsmithhq">GitHub</a> &middot; <a href="https://apify.com/rowsmithhq">Apify</a> &middot; <a href="llms.txt">llms.txt</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Rowsmith HQ
+
+> AI agents, multi-agent orchestration and automation that do repeat busywork, plus the data pipelines that feed them.
+
+- [Site](https://rowsmithhq.github.io/)
+- [Agent Orchestra demo (planner, workers, checker; runs offline or with your own key)](https://github.com/rowsmithhq/agent-orchestra)
+- [Live replay](https://rowsmithhq.github.io/agent-orchestra/replay.html)
+- [Data tools on Apify: screenshots/PDF, ATS job feed, SEO audit, broken links](https://apify.com/rowsmithhq)

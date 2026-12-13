@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rowsmithhq.github.io/sitemap.xml
