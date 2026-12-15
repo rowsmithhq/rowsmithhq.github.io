@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>mcp-agent on mcp 2.x: Why a Fresh Install Breaks Today, the One-Line Pin, and a Tool Check That Needs No API Key | draft for the mcp-agent Technical Writers Program (LastMile AI)</title>
+<meta name="description" content="A fresh mcp-agent install pulls mcp 2.x and fails on import. Pin mcp&lt;2, then verify your MCP server wiring with a no-key tool check. Code and real output.">
+<style>
+:root{--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--brand:#4f46e5;--brand2:#0ea5e9;--bg:#f8fafc}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+header a{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.01em}
+main{max-width:720px;margin:0 auto;padding:18px 18px 40px}
+.draft{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;margin:6px 0 22px}
+.draft b{display:block;margin-bottom:2px}
+.kicker{color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+.stand{font-size:19px;line-height:1.5;color:var(--mute);margin:0 0 20px}
+h2{font-size:21px;line-height:1.3;margin:28px 0 8px}
+p{margin:0 0 14px}a{color:var(--brand)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;background:#f1f5f9;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+figure.code{margin:22px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure.code figcaption{background:var(--bg);border-bottom:1px solid var(--line);padding:8px 12px;font:600 13.5px/1.4 ui-monospace,Consolas,monospace;color:var(--ink)}
+figure.code .note{padding:8px 12px;margin:0;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+pre{margin:0;padding:12px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;background:#0f172a;color:#e2e8f0}
+pre code{background:none;padding:0;font:inherit;color:inherit;overflow-wrap:normal}
+.run{font-size:14px;color:var(--mute);border-left:3px solid var(--brand2);padding-left:10px}
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+caption{text-align:left;padding:10px 12px;font-weight:700;background:var(--bg);border-bottom:1px solid var(--line)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:24px 0}
+.box h3{margin:0 0 6px;font-size:15px}.box ol,.box ul{margin:0;padding-left:20px;font-size:15px}.box li{margin:3px 0}
+footer{max-width:720px;margin:0 auto;padding:18px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(min-width:760px){h1{font-size:36px}main{padding-top:28px}}
+</style></head>
+<body>
+<header><a href="https://rowsmithhq.github.io/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#rsg)"/><path d="M18 46V18h15a9 9 0 0 1 0 18H18m15 0 11 10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Rowsmith HQ</a></header>
+<main>
+<div class="draft"><b>Unpublished draft preview. First rights stay with the publisher who takes it.</b>Prepared for the mcp-agent Technical Writers Program (LastMile AI) on 15 Dec 2026. Not indexed and not listed anywhere on our site.</div>
+<p class="kicker">mcp-agent | tutorial</p>
+<h1>mcp-agent on mcp 2.x: Why a Fresh Install Breaks Today, the One-Line Pin, and a Tool Check That Needs No API Key</h1>
+<p class="stand">A fresh pip install of mcp-agent 0.2.6 today pulls mcp 2.3.0, and the very first import fails. Here is the fix, and a two-file test that proves your MCP tools are wired before you spend a single token.</p>
+<p class="run">Ran today: Python 3.12.10, mcp-agent 0.2.6, mcp 2.3.0 (fails) and mcp 1.30.0 (works), 15 Dec 2026 09:38-09:39 IST. Every output below is pasted from the saved run files.</p>
+<p>On 15 Dec 2026 we ran <code>pip install mcp-agent</code> in a clean Python 3.12 environment. Pip chose mcp-agent 0.2.6 and, beside it, mcp 2.3.0. Then the first line of every mcp-agent example, <code>from mcp_agent.app import MCPApp</code>, stopped with <code>ModuleNotFoundError: No module named &#x27;mcp.server.fastmcp&#x27;</code>.</p>
+<p>The cause is upstream: in the MCP Python SDK 2.x, FastMCP was renamed to MCPServer, and mcp_agent/app.py still imports the old path. The SDK&#x27;s own error message gives the way out: pin &#x27;mcp&lt;2&#x27;. With <code>pip install &quot;mcp&lt;2&quot;</code> (it resolved to mcp 1.30.0), the same import works again.</p>
+<h2>Prove the wiring without an LLM key</h2>
+<p>Most first-day bugs in an agent are not in the model. They are in the server config: a wrong command, a wrong path, a tool name with a typo. You can catch all three without an API key. Write a ten-line local server with one tool, <code>backoff_seconds</code>, register it in mcp-agent&#x27;s Settings, then open it with <code>gen_client</code> and call the tool directly.</p>
+<p>Real output from that run (15 Dec 2026, IST):</p>
+<p>python 3.12.10 | mcp-agent 0.2.6 | mcp 1.30.0 | tools: [&#x27;backoff_seconds&#x27;] | attempt 1 -&gt; wait 1.0s | attempt 3 -&gt; wait 4.0s | attempt 7 -&gt; wait 30.0s</p>
+<p>In the full tutorial we take the same check into a real agent: the LLM picks the tool, and the test above becomes the guard you run in CI before every release.</p>
+<figure class="code"><figcaption>fresh_install_fails.txt (pip install mcp-agent, run 09:38 IST)</figcaption><p class="note">The break: a clean install today pulls mcp 2.3.0 and the first import fails.</p><pre><code>run at 2026-12-15 09:38:27 IST
+Traceback (most recent call last):
+  File &quot;check_tools.py&quot;, line 4, in &lt;module&gt;
+    from mcp_agent.app import MCPApp
+  File &quot;.../site-packages/mcp_agent/app.py&quot;, line 25, in &lt;module&gt;
+    from mcp.server.fastmcp import FastMCP
+  File &quot;.../site-packages/mcp/server/fastmcp.py&quot;, line 16, in &lt;module&gt;
+    raise ModuleNotFoundError(_MESSAGE, name=__name__)
+ModuleNotFoundError: No module named &#x27;mcp.server.fastmcp&#x27;. This is mcp 2.x, where FastMCP was renamed to MCPServer (from mcp.server.mcpserver import MCPServer) and other APIs changed; see the migration guide at https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver or pin &#x27;mcp&lt;2&#x27; to keep running v1 code.
+mcp==2.3.0
+mcp-agent==0.2.6
+mcp-types==2.3.0</code></pre></figure>
+<figure class="code"><figcaption>server.py</figcaption><p class="note">A ten-line local MCP server with one tool. No key, no network.</p><pre><code>&quot;&quot;&quot;A tiny local MCP server: one tool, no API key, no network.&quot;&quot;&quot;
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP(&quot;retry-helper&quot;)
+
+@mcp.tool()
+def backoff_seconds(attempt: int, base: float = 0.5, cap: float = 30.0) -&gt; float:
+    &quot;&quot;&quot;Exponential backoff delay (seconds) for a retry attempt.&quot;&quot;&quot;
+    return min(cap, base * 2 ** attempt)
+
+if __name__ == &quot;__main__&quot;:
+    mcp.run()</code></pre></figure>
+<figure class="code"><figcaption>check_tools.py</figcaption><p class="note">Wires mcp-agent to that server and calls the tool directly, with no LLM call.</p><pre><code>&quot;&quot;&quot;Wire mcp-agent to the local server and call its tool. No LLM call, so no API key.&quot;&quot;&quot;
+import asyncio, sys, pathlib, platform
+from importlib.metadata import version
+from mcp_agent.app import MCPApp
+from mcp_agent.config import Settings, MCPSettings, MCPServerSettings, LoggerSettings
+from mcp_agent.mcp.gen_client import gen_client
+
+server = str(pathlib.Path(__file__).with_name(&quot;server.py&quot;))
+settings = Settings(
+    execution_engine=&quot;asyncio&quot;,
+    logger=LoggerSettings(type=&quot;none&quot;),
+    mcp=MCPSettings(servers={&quot;retry&quot;: MCPServerSettings(command=sys.executable, args=[server])}),
+)
+app = MCPApp(name=&quot;tool_check&quot;, settings=settings)
+
+async def main():
+    print(f&quot;python {platform.python_version()} | mcp-agent {version(&#x27;mcp-agent&#x27;)} | mcp {version(&#x27;mcp&#x27;)}&quot;)
+    async with app.run() as running:
+        async with gen_client(&quot;retry&quot;, running.context.server_registry) as client:
+            tools = await client.list_tools()
+            print(&quot;tools:&quot;, [t.name for t in tools.tools])
+            for attempt in (1, 3, 7):
+                r = await client.call_tool(&quot;backoff_seconds&quot;, {&quot;attempt&quot;: attempt})
+                print(f&quot;attempt {attempt} -&gt; wait {r.content[0].text}s&quot;)
+
+asyncio.run(main())</code></pre></figure>
+<figure class="code"><figcaption>run_output.txt (after pip install &quot;mcp&lt;2&quot;, run 09:39 IST)</figcaption><p class="note">The real output of check_tools.py, pasted from the saved file.</p><pre><code>run at 2026-12-15 09:39:02 IST (after: pip install &#x27;mcp&lt;2&#x27;)
+[12/15/26 09:39:34] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+python 3.12.10 | mcp-agent 0.2.6 | mcp 1.30.0
+tools: [&#x27;backoff_seconds&#x27;]
+attempt 1 -&gt; wait 1.0s
+attempt 3 -&gt; wait 4.0s
+attempt 7 -&gt; wait 30.0s</code></pre></figure>
+<div class="box"><h3>Sources</h3><ol><li><a href="https://github.com/lastmile-ai/mcp-agent" rel="nofollow noopener">mcp-agent repository (LastMile AI)</a></li><li><a href="https://pypi.org/project/mcp-agent/" rel="nofollow noopener">mcp-agent on PyPI</a></li><li><a href="https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver" rel="nofollow noopener">MCP Python SDK v2 migration guide: FastMCP renamed to MCPServer</a></li></ol></div>
+<div class="box"><h3>Also ready for you: 3 headline options</h3><ul><li>Fix &#x27;No module named mcp.server.fastmcp&#x27; in mcp-agent</li><li>Test Your mcp-agent Tools Without an API Key</li><li>mcp-agent and the MCP SDK 2.0 Rename: What Broke and How to Pin It</li></ul><h3 style="margin-top:12px">Meta description</h3><p style="margin:0;font-size:15px">A fresh mcp-agent install pulls mcp 2.x and fails on import. Pin mcp&lt;2, then verify your MCP server wiring with a no-key tool check. Code and real output.</p></div>
+<div class="box"><h3>Next pieces we can write for your readers</h3><ol><li>Moving mcp-agent servers to MCPServer once 2.x support lands</li><li>A CI guard: fail the build when an MCP tool disappears</li><li>Retry and backoff inside an mcp-agent workflow</li><li>Running mcp-agent servers over SSE instead of stdio</li><li>Logging every tool call an agent makes, for audits</li></ol></div>
+<p style="color:var(--mute);font-size:15px">This is the opening of the piece. The full article follows your notes and house style, the same day you say go.</p>
+</main>
+<footer>Rowsmith HQ &middot; <a href="https://rowsmithhq.github.io/">rowsmithhq.github.io</a></footer>
+</body></html>
