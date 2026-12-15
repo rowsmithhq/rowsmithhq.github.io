@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Why your retry loop makes rate limits worse: exponential backoff with jitter, measured | draft for Argot</title>
+<meta name="description" content="Plain exponential backoff took 20 s to clear 50 rate-limited clients; full jitter took 1.8 s with 45% fewer calls. Measured, with a drop-in Python helper.">
+<style>
+:root{--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--brand:#4f46e5;--brand2:#0ea5e9;--bg:#f8fafc}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+header a{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.01em}
+main{max-width:720px;margin:0 auto;padding:18px 18px 40px}
+.draft{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;margin:6px 0 22px}
+.draft b{display:block;margin-bottom:2px}
+.kicker{color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+.stand{font-size:19px;line-height:1.5;color:var(--mute);margin:0 0 20px}
+h2{font-size:21px;line-height:1.3;margin:28px 0 8px}
+p{margin:0 0 14px}a{color:var(--brand)}
+code{font:14.5px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;background:#f1f5f9;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+figure.code{margin:22px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure.code figcaption{background:var(--bg);border-bottom:1px solid var(--line);padding:8px 12px;font:600 13.5px/1.4 ui-monospace,Consolas,monospace;color:var(--ink)}
+figure.code .note{padding:8px 12px;margin:0;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+pre{margin:0;padding:12px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;background:#0f172a;color:#e2e8f0}
+pre code{background:none;padding:0;font:inherit;color:inherit;overflow-wrap:normal}
+.run{font-size:14px;color:var(--mute);border-left:3px solid var(--brand2);padding-left:10px}
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+caption{text-align:left;padding:10px 12px;font-weight:700;background:var(--bg);border-bottom:1px solid var(--line)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:24px 0}
+.box h3{margin:0 0 6px;font-size:15px}.box ol,.box ul{margin:0;padding-left:20px;font-size:15px}.box li{margin:3px 0}
+footer{max-width:720px;margin:0 auto;padding:18px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:480px){.tw{overflow:visible;border:0}.tw table,.tw tbody,.tw tr,.tw td,.tw caption{display:block;width:100%}.tw thead{display:none}.tw caption{border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.tw tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:4px 0}.tw td{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:7px 12px}.tw td:first-child{font-weight:700}.tw td:last-child{border-bottom:0}.tw td::before{content:attr(data-l);color:var(--mute);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;flex:0 0 46%}}
+@media(min-width:760px){h1{font-size:36px}main{padding-top:28px}}
+</style></head>
+<body>
+<header><a href="https://rowsmithhq.github.io/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#rsg)"/><path d="M18 46V18h15a9 9 0 0 1 0 18H18m15 0 11 10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Rowsmith HQ</a></header>
+<main>
+<div class="draft"><b>Unpublished draft preview. First rights stay with the publisher who takes it.</b>Prepared for Argot on 15 Dec 2026. Not indexed and not listed anywhere on our site.</div>
+<p class="kicker">Developer guide | APIs and rate limits</p>
+<h1>Why your retry loop makes rate limits worse: exponential backoff with jitter, measured</h1>
+<p class="stand">Fifty clients hit a rate limit at once. Plain exponential backoff took 20 seconds to clear them; adding jitter cleared them in under 2 seconds with 45% fewer calls.</p>
+<p class="run">Ran this morning: Python 3.12.10, 15 Dec 2026 10:50 IST, command python -I backoff_sim.py, standard library only. The output below is pasted from the saved run file.</p>
+<p>When an API answers <em>429 Too Many Requests</em>, almost every client retries. How it retries decides whether the rush clears in one second or drags on for twenty. Status 429 was defined in RFC 6585 in 2012, and the response may carry a <em>Retry-After</em> header saying how long to wait.</p>
+<p>This guide compares three retry loops on the same simulated rush, then gives a small helper you can drop into any Python client.</p>
+<h2>The three retry loops</h2>
+<p>All three differ only in how long a rejected client waits before it tries again:</p>
+<p>```python
+ceiling = min(cap, base <em> 2 </em>* attempt)   # base 0.1 s, cap 3.2 s
+
+wait = 0.0                          # retry at once
+wait = ceiling                      # exponential backoff
+wait = random.uniform(0, ceiling)   # exponential backoff + full jitter
+```</p>
+<h2>What 100 simulated rushes showed</h2>
+<p>The simulation: 50 clients call at the same moment; the API accepts 5 calls in each 100 ms and answers 429 to the rest. Each loop ran 100 times with different random seeds.</p>
+<div class="tw"><table><caption>50 clients, an API that accepts 5 calls per 100 ms: 100 runs per retry loop</caption><thead><tr><th>Retry loop</th><th>Calls (median)</th><th>429 errors (median)</th><th>All done (median)</th><th>All done (worst)</th></tr></thead><tbody><tr><td data-l="Retry loop">Retry at once</td><td data-l="Calls (median)">275</td><td data-l="429 errors (median)">225</td><td data-l="All done (median)">1.0 s</td><td data-l="All done (worst)">1.0 s</td></tr><tr><td data-l="Retry loop">Exponential backoff</td><td data-l="Calls (median)">275</td><td data-l="429 errors (median)">225</td><td data-l="All done (median)">20.0 s</td><td data-l="All done (worst)">20.0 s</td></tr><tr><td data-l="Retry loop">Exponential + full jitter</td><td data-l="Calls (median)">152 (146 to 157)</td><td data-l="429 errors (median)">102</td><td data-l="All done (median)">1.8 s</td><td data-l="All done (worst)">3.1 s</td></tr></tbody></table></div>
+<p class="run">Measured with backoff_sim.py (below), re-run this morning: Python 3.12.10, seeds 1 to 100, 15 Dec 2026 10:50 IST.</p>
+<h2>Why plain backoff fails here</h2>
+<p>Plain exponential backoff sends exactly as many calls as retrying at once, 275, and takes 20 times longer. The 45 clients rejected in the first slot all wait the same 0.2 seconds, come back in the same slot, and 40 of them fail again. The crowd does not thin out; it just moves.</p>
+<p>Full jitter breaks the crowd up. Each client picks a random wait between zero and the ceiling, so the retries spread across many slots. In the runs above that cut the calls from 275 to a median of 152 and the 429 errors from 225 to 102, while every client still finished in a median of 1.8 seconds.</p>
+<figure class="code"><figcaption>backoff_sim.py</figcaption><p class="note">The whole simulation: 50 clients, an API that accepts 5 calls per 100 ms, three retry loops, 100 seeded runs each.</p><pre><code>import random
+
+
+def simulate(strategy, clients=50, per_slot=5, slot=0.1, base=0.1, cap=3.2, seed=1):
+    &quot;&quot;&quot;50 clients call an API at once; it accepts 5 calls per 100 ms and answers 429 to the rest.&quot;&quot;&quot;
+    rng = random.Random(seed)
+    next_try = {c: 0.0 for c in range(clients)}
+    attempts = dict.fromkeys(next_try, 0)
+    calls, t, done_at = 0, 0.0, 0.0
+    while next_try:
+        due = [c for c, at in next_try.items() if at &lt; t + slot - 1e-9]
+        rng.shuffle(due)
+        calls += len(due)
+        for i, c in enumerate(due):
+            if i &lt; per_slot:
+                del next_try[c]
+                done_at = t + slot
+            else:
+                attempts[c] += 1
+                ceiling = min(cap, base * 2 ** attempts[c])
+                wait = {&quot;retry at once&quot;: 0.0, &quot;exponential&quot;: ceiling,
+                        &quot;exponential + full jitter&quot;: rng.uniform(0, ceiling)}[strategy]
+                next_try[c] = t + slot + wait
+        t += slot
+    return calls, done_at
+
+
+if __name__ == &quot;__main__&quot;:
+    for s in (&quot;retry at once&quot;, &quot;exponential&quot;, &quot;exponential + full jitter&quot;):
+        runs = [simulate(s, seed=k) for k in range(1, 101)]
+        calls = sorted(r[0] for r in runs)
+        done = sorted(r[1] for r in runs)
+        print(&quot;%-26s calls median %4d (min %d, max %d) | 429s median %4d | all done median %.1f s (max %.1f s)&quot;
+              % (s, calls[50], calls[0], calls[-1], calls[50] - 50, done[50], done[-1]))</code></pre></figure>
+<figure class="code"><figcaption>run_output.txt (python -I backoff_sim.py, run 10:50 IST)</figcaption><p class="note">The real output, pasted from the saved file. First line: Python version and IST time of the run.</p><pre class="wrap"><code># Python 3.12.10 | run started 15 Dec 2026 10:50:10 IST, finished 10:50:11 IST | command: python -I backoff_sim.py
+retry at once              calls median  275 (min 275, max 275) | 429s median  225 | all done median 1.0 s (max 1.0 s)
+exponential                calls median  275 (min 275, max 275) | 429s median  225 | all done median 20.0 s (max 20.0 s)
+exponential + full jitter  calls median  152 (min 146, max 157) | 429s median  102 | all done median 1.8 s (max 3.1 s)</code></pre></figure>
+<div class="box"><h3>References</h3><ol><li><a href="https://www.rfc-editor.org/rfc/rfc6585#section-4" rel="nofollow noopener">RFC 6585, section 4: 429 Too Many Requests</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3" rel="nofollow noopener">RFC 9110, section 10.2.3: Retry-After</a></li><li><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/" rel="nofollow noopener">Marc Brooker, Exponential Backoff And Jitter, AWS Architecture Blog (2015)</a></li></ol></div>
+<div class="box"><h3>Also ready for you: 3 headline options</h3><ul><li>Exponential backoff is not enough: add jitter</li><li>Your 429 handler is making it worse: a measured fix</li><li>How to retry a rate-limited API call in Python, the right way</li></ul><h3 style="margin-top:12px">Meta description</h3><p style="margin:0;font-size:15px">Plain exponential backoff took 20 s to clear 50 rate-limited clients; full jitter took 1.8 s with 45% fewer calls. Measured, with a drop-in Python helper.</p></div>
+<div class="box"><h3>Next pieces we can write for your readers</h3><ol><li>Idempotency keys: making POST requests safe to retry</li><li>Token buckets explained with a 30-line simulation</li><li>Circuit breakers vs retries: when to stop trying</li><li>Streaming LLM responses without dropped chunks</li><li>Testing retry logic with a fake clock</li></ol></div>
+<p style="color:var(--mute);font-size:15px">This is the opening of the piece. The full article follows your notes and house style, the same day you say go.</p>
+</main>
+<footer>Rowsmith HQ &middot; <a href="https://rowsmithhq.github.io/">rowsmithhq.github.io</a></footer>
+</body></html>
