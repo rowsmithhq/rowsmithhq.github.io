@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="Rowsmith HQ">
+<title>Build it with Easts - workshop order page (free sample)</title>
+<link rel="icon" href="assets/easts-logo.png">
+<style>
+@font-face{font-family:"Roboto Slab";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/robotoslab-400.woff2") format("woff2")}
+@font-face{font-family:"Assistant";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/assistant-400.woff2") format("woff2")}
+@font-face{font-family:"Assistant";font-weight:600;font-style:normal;font-display:swap;src:url("assets/fonts/assistant-600.woff2") format("woff2")}
+:root{
+  --orange:#F99E21; --orange-d:#D97F06; --orange-soft:#FFF4E3;
+  --ink:#1C1D1D; --ink-2:#4A4B4B; --ink-3:#7A7A7A; --line:#E7E2DA; --line-2:#D6CFC4;
+  --paper:#FFFFFF; --cream:#FAF7F2; --cream-2:#F3EEE6; --ok:#2F6B3B; --ok-soft:#E9F3EA;
+  --serif:"Roboto Slab",Georgia,"Times New Roman",serif;
+  --sans:"Assistant",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);font-size:16px;line-height:1.45;color:var(--ink);background:#EFEAE2;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit}
+.app{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 20px 60px rgba(60,40,20,.10)}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;gap:12px}
+.top-logo{height:34px;width:auto}
+.top-tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);text-align:right;line-height:1.2}
+.top-tag b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em}
+.about-btn{border:1px solid var(--line-2);background:#fff;border-radius:999px;min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+/* stepper */
+.steps{display:flex;gap:6px;padding:4px 18px 6px}
+.steps .st{flex:1;display:flex;flex-direction:column;gap:7px;align-items:flex-start;justify-content:center;background:none;border:0;padding:6px 0;text-align:left;min-height:44px}
+.steps .bar{height:4px;width:100%;border-radius:4px;background:var(--line)}
+.steps .lab{font-size:12.5px;color:var(--ink-3);letter-spacing:.02em}
+.steps .st.done .bar{background:var(--ink)}
+.steps .st.on .bar{background:var(--orange)}
+.steps .st.on .lab{color:var(--ink);font-weight:600}
+.steps .st.done .lab{color:var(--ink-2)}
+/* hero */
+.hero{position:relative;background:var(--cream);overflow:hidden}
+.hero-img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 40%}
+.hero-copy{padding:20px 20px 24px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-d);font-weight:600;margin:0 0 8px}
+h1{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.08;margin:0 0 10px;letter-spacing:-.01em}
+.lede{margin:0 0 14px;color:var(--ink-2);font-size:16.5px}
+.quote{margin:0;padding:12px 14px;border-left:3px solid var(--orange);background:#fff;border-radius:0 10px 10px 0;font-size:15px;color:var(--ink-2)}
+.quote small{display:block;margin-top:4px;font-size:12px;color:var(--ink-3)}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.trust span{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--ink-2)}
+/* sections */
+.sec{padding:22px 18px 8px}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin:0 0 6px}
+.sec .sub{color:var(--ink-2);margin:0 0 14px;font-size:15px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 12px;margin:0 -18px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:0 15px;height:40px;font-size:14.5px;white-space:nowrap}
+.cat.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:0;text-align:left;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:active{transform:scale(.985)}
+.card .ph{background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .tx{padding:10px 11px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card .nm{font-weight:600;font-size:15px;line-height:1.22}
+.card .pr{font-size:14px;color:var(--ink-2)}
+.card .pr b{color:var(--ink);font-weight:600}
+.card .ln{font-size:12.5px;color:var(--ink-3);margin-top:auto;padding-top:4px}
+/* piece head */
+.piece{display:flex;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--cream)}
+.piece img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#fff;flex:0 0 auto}
+.piece .nm{font-family:var(--serif);font-size:19px;line-height:1.2}
+.piece .meta{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.piece a{font-size:13.5px;color:var(--ink-2)}
+.back{border:0;background:none;padding:0 0 0;color:var(--ink-2);font-size:14.5px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.opt{padding:16px 18px 4px}
+.opt h3{margin:0 0 4px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.opt .hint{margin:0 0 10px;font-size:13.5px;color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;border:1.5px solid var(--line-2);background:#fff;border-radius:12px;min-height:46px;padding:7px 13px;display:inline-flex;align-items:center;gap:8px;font-size:15px;text-align:left}
+.chip .sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:0 0 auto}
+.chip .tag{font-size:11.5px;letter-spacing:.04em;color:var(--orange-d);font-weight:600;text-transform:uppercase}
+.chip.custom{border-style:dashed}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.chip.on .tag{color:var(--orange)}
+.chip.on .sw{box-shadow:0 0 0 2px #fff}
+.alt{margin:0 16px 14px;padding:11px 13px;border-radius:12px;background:var(--cream);font-size:14px;color:var(--ink-2);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.alt button{flex:0 0 auto;border:1.5px solid var(--ink);background:#fff;border-radius:10px;min-height:44px;padding:0 12px;font-weight:600;font-size:14px}
+.other-in{margin-top:10px;display:none}
+.other-in.show{display:block}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.field em{font-style:normal;font-weight:400;color:var(--ink-3)}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line-2);border-radius:12px;padding:12px 13px;font-size:16px;background:#fff;outline:none;min-height:48px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--ink)}
+/* price panel */
+.price{margin:18px 18px 6px;border-radius:16px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.price .row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 16px 6px}
+.price .amt{font-family:var(--serif);font-size:30px;line-height:1}
+.price .amt small{font-family:var(--sans);font-size:14px;color:var(--ink-3);margin-left:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.cu{background:var(--orange-soft);color:#9A5A00}
+.price .note{padding:4px 16px 14px;font-size:14px;color:var(--ink-2)}
+.price .buy{display:flex;border-top:1px solid var(--line)}
+.price .buy a{flex:1;text-align:center;text-decoration:none;padding:13px 10px;font-size:14.5px;font-weight:600;min-height:48px}
+/* delivery cards */
+.radios{display:grid;gap:10px;margin:0 0 14px}
+.radio{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line-2);border-radius:14px;padding:13px 14px;background:#fff;text-align:left;width:100%}
+.radio .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2);margin-top:2px;flex:0 0 auto}
+.radio b{display:block;font-weight:600}
+.radio small{display:block;color:var(--ink-2);font-size:13.5px;margin-top:2px}
+.radio.on{border-color:var(--ink)}
+.radio.on .dot{border-color:var(--ink);background:radial-gradient(circle at center,var(--ink) 0 5px,#fff 6px)}
+.photo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.photo label{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--line-2);border-radius:12px;padding:0 14px;min-height:48px;font-weight:600;font-size:15px;background:#fff;cursor:pointer}
+.photo input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs{display:flex;gap:8px}
+.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+/* order card */
+.ticket{margin:6px 18px 0;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(60,40,20,.08);overflow:hidden}
+.ticket .th{background:#111;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ticket .th img{height:24px;width:auto}
+.ticket .th .ref{font-size:12.5px;letter-spacing:.08em;color:var(--orange);text-align:right;line-height:1.25}
+.ticket .tb{padding:6px 16px 12px}
+.trow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.trow:last-child{border-bottom:0}
+.trow .k{color:var(--ink-3);font-size:13.5px;flex:0 0 auto}
+.trow .v{text-align:right;font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+.trow .v small{display:block;font-weight:400;color:var(--ink-2);font-size:12.5px}
+.ticket .tf{background:var(--cream);padding:12px 16px;font-size:13.5px;color:var(--ink-2)}
+.actions{display:grid;gap:10px;padding:16px 18px 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;border:0;font-weight:600;font-size:16px;text-decoration:none;padding:0 16px;text-align:center}
+.btn.pri{background:var(--orange);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line-2);color:var(--ink)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.next{padding:16px 18px}
+.howto{margin:14px 18px 0;padding:14px 16px;border-radius:14px;background:var(--cream);font-size:14.5px;color:var(--ink-2)}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.howto li{margin:4px 0}
+.owner{margin:18px 18px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.owner summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.owner summary::-webkit-details-marker{display:none}
+.owner summary:after{content:"+";font-size:22px;color:var(--ink-3)}
+.owner[open] summary:after{content:"\2212"}
+.mail{margin:0 16px 16px;border:1px solid var(--line);border-radius:12px;background:#FCFCFC;font-size:13.5px}
+.mail .mh{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink-2);line-height:1.5}
+.mail .mh b{color:var(--ink)}
+.mail pre{margin:0;padding:12px;white-space:pre-wrap;font-family:var(--sans);font-size:13.5px;line-height:1.45;color:var(--ink)}
+/* sticky bar */
+.dock{position:sticky;bottom:0;z-index:25;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dock .sum{flex:1;min-width:0}
+.dock .sum b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .sum span{font-size:13px;color:var(--ink-2)}
+.dock .btn{min-width:148px}
+.hide{display:none!important}
+/* footer */
+.foot{padding:26px 18px 30px;background:var(--cream);margin-top:26px;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line)}
+.foot .brandline{font-weight:600;color:var(--ink);margin-bottom:6px}
+.foot a{color:var(--ink-2)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.contact a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;background:#fff;min-height:64px}
+.contact a b{font-size:15px}
+.contact a span{font-size:13px;color:var(--ink-2)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(20,16,10,.42);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.scrim.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+.sheet h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 8px}
+.sheet p{margin:0 0 10px;color:var(--ink-2);font-size:15px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14.5px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.ph-note{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="top-in">
+      <img class="top-logo" src="assets/easts-logo.png" alt="Easts">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="top-tag"><b>Workshop orders</b>Makaraka, Gisborne</div>
+        <button class="about-btn" id="aboutBtn" aria-label="About this sample">?</button>
+      </div>
+    </div>
+    <nav class="steps" id="steps" aria-label="Order steps">
+      <button class="st on" data-go="1"><span class="bar"></span><span class="lab">1 Piece</span></button>
+      <button class="st" data-go="2"><span class="bar"></span><span class="lab">2 Options</span></button>
+      <button class="st" data-go="3"><span class="bar"></span><span class="lab">3 Details</span></button>
+      <button class="st" data-go="4"><span class="bar"></span><span class="lab">4 Send</span></button>
+    </nav>
+  </header>
+
+  <!-- STEP 1 -->
+  <main id="s1">
+    <section class="hero">
+      <img class="hero-img" src="assets/hero.jpg" alt="">
+      <div class="hero-copy">
+        <p class="kicker">NZ Made by Easts</p>
+        <h1>Build it with Easts</h1>
+        <p class="lede">Pick a piece from our workshop range, choose the size, leather and fittings, see the starting price, and send the workshop one tidy order.</p>
+        <p class="quote">&ldquo;Quality products made by our master craftsman in our Makaraka workshop&rdquo;<small>From the Easts home page</small></p>
+        <div class="trust" id="trust"></div>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>1. Pick your piece</h2>
+      <p class="sub" id="pickSub"></p>
+      <div class="cats" id="cats"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <!-- STEP 2 -->
+  <main id="s2" class="hide">
+    <div style="padding:4px 18px 0"><button class="back" data-go="1">&larr; All pieces</button></div>
+    <div class="piece" id="pieceHead"></div>
+    <div id="opts"></div>
+    <div class="price" id="price"></div>
+    <div class="next hide"><button class="btn pri" style="width:100%" data-go="3">Next: your details</button></div>
+  </main>
+
+  <!-- STEP 3 -->
+  <main id="s3" class="hide">
+    <div style="padding:4px 18px 0"><button class="back" data-go="2">&larr; Options</button></div>
+    <section class="sec" style="padding-top:6px">
+      <h2>3. Your details</h2>
+      <p class="sub">So the workshop can confirm your order and price with you.</p>
+      <label class="field"><span>Your name</span><input id="fName" autocomplete="name" placeholder="First and last name"></label>
+      <label class="field"><span>Phone <em>(or email below)</em></span><input id="fPhone" type="tel" autocomplete="tel" placeholder="e.g. 021 123 4567"></label>
+      <label class="field"><span>Email</span><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.co.nz"></label>
+      <div class="field"><span>How would you like it?</span>
+        <div class="radios" id="deliv"></div>
+      </div>
+      <label class="field" id="townWrap"><span>Delivery town <em>(for NZ Post)</em></span><input id="fTown" autocomplete="address-level2" placeholder="e.g. Gisborne"></label>
+      <label class="field"><span>Note for the workshop <em>(optional)</em></span><textarea id="fNote" placeholder="Measurements, your horse, when you need it..."></textarea></label>
+      <div class="field"><span>Photo <em>(optional)</em></span>
+        <div class="photo"><label for="fPhoto">+ Add a photo</label><input id="fPhoto" type="file" accept="image/*" multiple><div class="thumbs" id="thumbs"></div></div>
+        <div class="ph-note">Your email app opens with the order filled in. Attach the photo there.</div>
+      </div>
+    </section>
+    <div class="next hide"><button class="btn pri" style="width:100%" id="toReview">Review my order</button></div>
+  </main>
+
+  <!-- STEP 4 -->
+  <main id="s4" class="hide">
+    <div style="padding:4px 18px 0"><button class="back" data-go="3">&larr; Details</button></div>
+    <section class="sec" style="padding-top:6px;padding-bottom:4px">
+      <h2>4. Check and send</h2>
+      <p class="sub">Your order card. The workshop gets every line of it by email.</p>
+    </section>
+    <div class="ticket" id="ticket"></div>
+    <div class="actions">
+      <a class="btn pri" id="sendMail" href="#">Email this order to the workshop</a>
+      <a class="btn ghost" id="buyOnline" href="#" target="_blank" rel="noopener">Buy the listed piece online now</a>
+      <a class="btn ghost" id="callBtn" href="#">Call the workshop</a>
+      <button class="btn ghost" id="copyBtn">Copy the order text</button>
+    </div>
+    <div class="howto">
+      <b>What happens next</b>
+      <ol>
+        <li>The workshop gets this order card by email.</li>
+        <li id="howMid">They reply to confirm the final price.</li>
+        <li id="howLast">Posted with NZ Post, or collected from the shop at Makaraka.</li>
+      </ol>
+    </div>
+    <details class="owner" id="ownerBox">
+      <summary>For Easts: what lands in your inbox</summary>
+      <div class="mail" id="mailPreview"></div>
+    </details>
+  </main>
+
+  <section class="sec" id="contactSec">
+    <h2 style="font-size:20px">Rather talk to the workshop?</h2>
+  </section>
+  <div class="contact" id="contact"></div>
+
+  <div class="dock hide" id="bar">
+    <div class="sum"><b id="barName"></b><span id="barPrice"></span></div>
+    <button class="btn pri" id="barBtn">Next</button>
+  </div>
+
+  <footer class="foot">
+    <div class="brandline">Free sample made for Easts at Makaraka by Rowsmith HQ. Demo built from your public pages, not live on your site.</div>
+    <div id="srcLine"></div>
+  </footer>
+</div>
+
+<div class="scrim" id="aboutScrim" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="sheet">
+    <h3 id="aboutTitle">About this sample</h3>
+    <p>A free sample made for Easts at Makaraka by Rowsmith HQ, built from your public pages. It is not live on your site.</p>
+    <p id="aboutFacts"></p>
+    <p>Every piece, photo, price, size and colour comes from your own &ldquo;Made By Easts&rdquo; collection. Options your store already lists show as <b>Listed</b> with your store price. Anything else is marked <b>custom, quote please</b>: it shows the closest listed price as a starting point, and the workshop confirms the final price. No price is made up.</p>
+    <p>In this demo, Send opens the customer's own email app with the order card filled in. The live version can deliver it straight to your inbox from the page.</p>
+    <button class="btn dark" style="width:100%;margin-top:8px" id="aboutClose">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"families": [{"id": "f2", "name": "Easts Reins", "short": "Reins", "category": "Bridles & reins", "img": "assets/p/easts-rope-reins-12mm-polyester-3100mm.jpg", "url": "https://www.eastsonline.co.nz/products/easts-rope-reins-12mm-polyester-3100mm", "price_min": 99.9, "price_max": 124.9, "dims": [{"key": "style", "label": "Material", "hint": "Every option here is listed on our store.", "values": ["Rope", "Leather"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Full"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}], "products": ["Easts Rope Reins", "Easts Leather Reins"], "variants": [{"o": {"style": "Rope", "size": "Full"}, "price": 99.9, "available": true, "title": "Easts Rope Reins - Full", "img": "assets/p/easts-rope-reins-12mm-polyester-3100mm.jpg", "url": "https://www.eastsonline.co.nz/products/easts-rope-reins-12mm-polyester-3100mm?variant=31589534105718", "cart": "https://www.eastsonline.co.nz/cart/31589534105718:1"}, {"o": {"style": "Leather", "size": "Full"}, "price": 124.9, "available": true, "title": "Easts Leather Reins - Full", "img": "assets/p/heavy-duty-leather-station-reins.jpg", "url": "https://www.eastsonline.co.nz/products/heavy-duty-leather-station-reins?variant=31589534138486", "cart": "https://www.eastsonline.co.nz/cart/31589534138486:1"}]}, {"id": "f6", "name": "Easts Station Bridle", "short": "Station Bridle", "category": "Bridles & reins", "img": "assets/p/easts-leather-standard-station-bridle-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-standard-station-bridle-1", "price_min": 245.0, "price_max": 329.9, "dims": [{"key": "style", "label": "Style", "hint": "Styles our workshop lists for this piece.", "values": ["Standard", "With noseband", "Double stitched"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Full", "Extra Full / Warmblood"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Leather colour", "hint": "Colours our workshop uses. Not listed for this piece means custom.", "values": ["Brown", "Black", "Red Hide"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}, {"key": "fittings", "label": "Fittings", "hint": "Buckles and rings, as listed on our pieces.", "values": ["Standard", "Brass"], "other_label": "Other fittings", "other_placeholder": "e.g. stainless steel", "swatch": false}], "products": ["Easts Leather Standard Station Bridle - Brown", "Easts Latigo Leather Standard Station Bridle with Brass Fittings", "Easts Leather Standard Station Bridle Extra Full/Warmblood - Brown", "Easts Latigo Leather Station Bridle Brass Fittings XL", "Easts Latigo Leather Single Head Bridle with Noseband and Brass Fittings", "Easts Latigo Leather Double Stitched Station Bridle with Brass Fittings", "Easts Leather Standard Station Bridle with Noseband - Brown"], "variants": [{"o": {"style": "Standard", "size": "Full", "colour": "Brown", "fittings": "Standard"}, "price": 245.0, "available": true, "title": "Easts Leather Standard Station Bridle - Brown - Full / Brown", "img": "assets/p/easts-leather-standard-station-bridle-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-standard-station-bridle-1?variant=44236250185785", "cart": "https://www.eastsonline.co.nz/cart/44236250185785:1"}, {"o": {"style": "Standard", "size": "Full", "colour": "Red Hide", "fittings": "Brass"}, "price": 295.9, "available": true, "title": "Easts Latigo Leather Standard Station Bridle with Brass Fittings - Full / Red Hide", "img": "assets/p/easts-latigo-leather-standard-station-bridle-brass-fittings.jpg", "url": "https://www.eastsonline.co.nz/products/easts-latigo-leather-standard-station-bridle-brass-fittings?variant=39455901712441", "cart": "https://www.eastsonline.co.nz/cart/39455901712441:1"}, {"o": {"style": "Standard", "size": "Extra Full / Warmblood", "colour": "Black", "fittings": "Standard"}, "price": 268.0, "available": true, "title": "Easts Leather Standard Station Bridle Extra Full/Warmblood - Brown - XF / Black", "img": "assets/p/easts-leather-standard-station-bridle-xfull-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-standard-station-bridle-xfull-1?variant=43972042096697", "cart": "https://www.eastsonline.co.nz/cart/43972042096697:1"}, {"o": {"style": "Standard", "size": "Extra Full / Warmblood", "colour": "Brown", "fittings": "Standard"}, "price": 268.0, "available": true, "title": "Easts Leather Standard Station Bridle Extra Full/Warmblood - Brown - XF / Brown", "img": "assets/p/easts-leather-standard-station-bridle-xfull-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-standard-station-bridle-xfull-1?variant=43972042129465", "cart": "https://www.eastsonline.co.nz/cart/43972042129465:1"}, {"o": {"style": "Standard", "size": "Extra Full / Warmblood", "colour": "Red Hide", "fittings": "Brass"}, "price": 313.5, "available": false, "title": "Easts Latigo Leather Station Bridle Brass Fittings XL - XF / Red Hide", "img": "assets/p/easts-latigo-leather-station-bridle-brass-fittings-xl.jpg", "url": "https://www.eastsonline.co.nz/products/easts-latigo-leather-station-bridle-brass-fittings-xl?variant=36951127523385", "cart": "https://www.eastsonline.co.nz/cart/36951127523385:1"}, {"o": {"style": "With noseband", "size": "Full", "colour": "Red Hide", "fittings": "Brass"}, "price": 318.9, "available": true, "title": "Easts Latigo Leather Single Head Bridle with Noseband and Brass Fittings - Full / Red Hide", "img": "assets/p/easts-latigo-leather-station-bridle-with-noseband.jpg", "url": "https://www.eastsonline.co.nz/products/easts-latigo-leather-station-bridle-with-noseband?variant=31590390104182", "cart": "https://www.eastsonline.co.nz/cart/31590390104182:1"}, {"o": {"style": "Double stitched", "size": "Full", "colour": "Red Hide", "fittings": "Brass"}, "price": 329.9, "available": true, "title": "Easts Latigo Leather Double Stitched Station Bridle with Brass Fittings - Full / Red Hide", "img": "assets/p/easts-latigo-leather-double-stitched-station-bridle-brass.jpg", "url": "https://www.eastsonline.co.nz/products/easts-latigo-leather-double-stitched-station-bridle-brass?variant=39553422196793", "cart": "https://www.eastsonline.co.nz/cart/39553422196793:1"}, {"o": {"style": "With noseband", "size": "Full", "colour": "Brown", "fittings": "Standard"}, "price": 266.0, "available": true, "title": "Easts Leather Standard Station Bridle with Noseband - Brown - Full / Brown", "img": "assets/p/easts-leather-standard-station-bridle-with-noseband-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-standard-station-bridle-with-noseband-1?variant=43679753470009", "cart": "https://www.eastsonline.co.nz/cart/43679753470009:1"}]}, {"id": "f10", "name": "Easts Double Head Station Bridle", "short": "Double Head Station Bridle", "category": "Bridles & reins", "img": "assets/p/easts-leather-double-head-station-bridle-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-double-head-station-bridle-1", "price_min": 266.0, "price_max": 393.0, "dims": [{"key": "style", "label": "Style", "hint": "Styles our workshop lists for this piece.", "values": ["Plain", "With noseband"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Full"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Leather colour", "hint": "Colours our workshop uses. Not listed for this piece means custom.", "values": ["Brown", "Black", "Red Hide"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}, {"key": "fittings", "label": "Fittings", "hint": "Buckles and rings, as listed on our pieces.", "values": ["Standard", "Brass"], "other_label": "Other fittings", "other_placeholder": "e.g. stainless steel", "swatch": false}], "products": ["Easts Latigo Leather Double Head Station Bridle with Noseband with Brass Fittings", "Easts Leather Double Head Station Bridle - Brown", "Easts Leather Double Head Station Bridle with Noseband - Brown", "Easts Latigo Leather Double Head Bridle with Brass Fittings"], "variants": [{"o": {"style": "With noseband", "size": "Full", "colour": "Red Hide", "fittings": "Brass"}, "price": 393.0, "available": true, "title": "Easts Latigo Leather Double Head Station Bridle with Noseband with Brass Fittings - Full / Red Hide", "img": "assets/p/easts-latigo-leather-double-head-station-bridle-noseband-bra.jpg", "url": "https://www.eastsonline.co.nz/products/easts-latigo-leather-double-head-station-bridle-noseband-brass?variant=44133926731833", "cart": "https://www.eastsonline.co.nz/cart/44133926731833:1"}, {"o": {"style": "Plain", "size": "Full", "colour": "Brown", "fittings": "Standard"}, "price": 266.0, "available": true, "title": "Easts Leather Double Head Station Bridle - Brown - Full / Brown", "img": "assets/p/easts-leather-double-head-station-bridle-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-double-head-station-bridle-1?variant=44233989029945", "cart": "https://www.eastsonline.co.nz/cart/44233989029945:1"}, {"o": {"style": "With noseband", "size": "Full", "colour": "Brown", "fittings": "Standard"}, "price": 297.0, "available": true, "title": "Easts Leather Double Head Station Bridle with Noseband - Brown - Full / Brown", "img": "assets/p/easts-leather-double-head-station-bridle-with-noseband-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-double-head-station-bridle-with-noseband-1?variant=43261600792633", "cart": "https://www.eastsonline.co.nz/cart/43261600792633:1"}, {"o": {"style": "Plain", "size": "Full", "colour": "Red Hide", "fittings": "Brass"}, "price": 324.5, "available": true, "title": "Easts Latigo Leather Double Head Bridle with Brass Fittings - Full / Red Hide", "img": "assets/p/easts-latigo-leather-double-head-bridle-brass-full-hack.jpg", "url": "https://www.eastsonline.co.nz/products/easts-latigo-leather-double-head-bridle-brass-full-hack?variant=39553415675961", "cart": "https://www.eastsonline.co.nz/cart/39553415675961:1"}]}, {"id": "f8", "name": "Easts Crupper", "short": "Crupper", "category": "Breastplates & cruppers", "img": "assets/p/easts-heavy-duty-harness-leather-crupper.jpg", "url": "https://www.eastsonline.co.nz/products/easts-heavy-duty-harness-leather-crupper", "price_min": 189.0, "price_max": 239.9, "dims": [{"key": "style", "label": "Style", "hint": "Styles our workshop lists for this piece.", "values": ["Standard", "Double strap"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Full"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Leather colour", "hint": "Colours our workshop uses. Not listed for this piece means custom.", "values": ["As pictured", "Brown", "Black", "Red Hide"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}, {"key": "fittings", "label": "Fittings", "hint": "Buckles and rings, as listed on our pieces.", "values": ["Standard", "Brass"], "other_label": "Other fittings", "other_placeholder": "e.g. stainless steel", "swatch": false}], "products": ["Easts Latigo Leather Crupper with Brass Buckles", "Easts Leather Double Strap Crupper", "Easts Leather Crupper"], "variants": [{"o": {"style": "Standard", "size": "Full", "colour": "Red Hide", "fittings": "Brass"}, "price": 229.9, "available": true, "title": "Easts Latigo Leather Crupper with Brass Buckles - Full / Red Hide", "img": "assets/p/easts-latigo-leather-station-crupper-hack.jpg", "url": "https://www.eastsonline.co.nz/products/easts-latigo-leather-station-crupper-hack?variant=31590410453110", "cart": "https://www.eastsonline.co.nz/cart/31590410453110:1"}, {"o": {"style": "Double strap", "size": "Full", "colour": "Brown", "fittings": "Standard"}, "price": 239.9, "available": true, "title": "Easts Leather Double Strap Crupper - Full / Brown", "img": "assets/p/easts-leather-double-strap-crupper.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-double-strap-crupper?variant=40239063400505", "cart": "https://www.eastsonline.co.nz/cart/40239063400505:1"}, {"o": {"style": "Standard", "size": "Full", "colour": "As pictured", "fittings": "Standard"}, "price": 189.0, "available": true, "title": "Easts Leather Crupper - Full", "img": "assets/p/easts-heavy-duty-harness-leather-crupper.jpg", "url": "https://www.eastsonline.co.nz/products/easts-heavy-duty-harness-leather-crupper?variant=45238356377657", "cart": "https://www.eastsonline.co.nz/cart/45238356377657:1"}]}, {"id": "f3", "name": "Easts Breastplate Martingale", "short": "Breastplate Martingale", "category": "Breastplates & cruppers", "img": "assets/p/easts-harness-leather-breastplate-martingale-25mm-full-hack.jpg", "url": "https://www.eastsonline.co.nz/products/easts-harness-leather-breastplate-martingale-25mm-full-hack", "price_min": 259.9, "price_max": 316.9, "dims": [{"key": "width", "label": "Width", "hint": "Strap widths listed online.", "values": ["25mm", "32mm"], "other_label": "Other width", "other_placeholder": "e.g. 38mm", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Full"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Leather colour", "hint": "Colours our workshop uses. Not listed for this piece means custom.", "values": ["Brown", "Black", "Red Hide"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}, {"key": "fittings", "label": "Fittings", "hint": "Buckles and rings, as listed on our pieces.", "values": ["Standard", "Brass"], "other_label": "Other fittings", "other_placeholder": "e.g. stainless steel", "swatch": false}], "products": ["Easts Leather Breastplate Martingale 32mm", "Easts Latigo Leather Breastplate Martingale Brass Fittings 32mm", "Easts Leather Breastplate Martingale 25mm", "Easts Latigo Leather Breastplate Martingale Brass Fittings 25mm"], "variants": [{"o": {"width": "32mm", "size": "Full", "colour": "Brown", "fittings": "Standard"}, "price": 275.0, "available": true, "title": "Easts Leather Breastplate Martingale 32mm - Full / Brown", "img": "assets/p/easts-leather-breastplate-martingale-32mm.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-breastplate-martingale-32mm?variant=39366042026041", "cart": "https://www.eastsonline.co.nz/cart/39366042026041:1"}, {"o": {"width": "32mm", "size": "Full", "colour": "Red Hide", "fittings": "Brass"}, "price": 316.9, "available": true, "title": "Easts Latigo Leather Breastplate Martingale Brass Fittings 32mm - Full / Red Hide", "img": "assets/p/easts-latigo-leather-breastplate-martingale-brass-fittings.jpg", "url": "https://www.eastsonline.co.nz/products/easts-latigo-leather-breastplate-martingale-brass-fittings?variant=31598430519414", "cart": "https://www.eastsonline.co.nz/cart/31598430519414:1"}, {"o": {"width": "25mm", "size": "Full", "colour": "Brown", "fittings": "Standard"}, "price": 259.9, "available": true, "title": "Easts Leather Breastplate Martingale 25mm - Full / Brown", "img": "assets/p/easts-harness-leather-breastplate-martingale-25mm-full-hack.jpg", "url": "https://www.eastsonline.co.nz/products/easts-harness-leather-breastplate-martingale-25mm-full-hack?variant=39360463339577", "cart": "https://www.eastsonline.co.nz/cart/39360463339577:1"}, {"o": {"width": "25mm", "size": "Full", "colour": "Red Hide", "fittings": "Brass"}, "price": 291.5, "available": true, "title": "Easts Latigo Leather Breastplate Martingale Brass Fittings 25mm - Full / Red Hide", "img": "assets/p/easts-latigo-leather-breastplate-martingale-25mm-brass.jpg", "url": "https://www.eastsonline.co.nz/products/easts-latigo-leather-breastplate-martingale-25mm-brass?variant=31598430716022", "cart": "https://www.eastsonline.co.nz/cart/31598430716022:1"}]}, {"id": "f9", "name": "Easts Combination Breastplate", "short": "Combination Breastplate", "category": "Breastplates & cruppers", "img": "assets/p/easts-leather-combination-breastplate.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-combination-breastplate", "price_min": 398.0, "price_max": 398.0, "dims": [{"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Full"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Leather colour", "hint": "Colours our workshop uses. Not listed for this piece means custom.", "values": ["As pictured", "Brown", "Black", "Red Hide"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}], "products": ["Easts Leather Combination Breastplate"], "variants": [{"o": {"size": "Full", "colour": "As pictured"}, "price": 398.0, "available": true, "title": "Easts Leather Combination Breastplate - Full", "img": "assets/p/easts-leather-combination-breastplate.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-combination-breastplate?variant=31598430486646", "cart": "https://www.eastsonline.co.nz/cart/31598430486646:1"}]}, {"id": "f14", "name": "Easts Spur Straps", "short": "Spur Straps", "category": "Saddlery", "img": "assets/p/easts-heavy-duty-16mm-extra-long-spur-straps.jpg", "url": "https://www.eastsonline.co.nz/products/easts-heavy-duty-16mm-extra-long-spur-straps", "price_min": 54.9, "price_max": 54.9, "dims": [{"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["16mm x 55cm"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Colour", "hint": "As listed online. Want another colour? Tap Other.", "values": ["As pictured"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}], "products": ["Easts Heavy Duty 16mm x 55cm Long Spur Straps"], "variants": [{"o": {"size": "16mm x 55cm", "colour": "As pictured"}, "price": 54.9, "available": true, "title": "Easts Heavy Duty 16mm x 55cm Long Spur Straps", "img": "assets/p/easts-heavy-duty-16mm-extra-long-spur-straps.jpg", "url": "https://www.eastsonline.co.nz/products/easts-heavy-duty-16mm-extra-long-spur-straps?variant=42274191310905", "cart": "https://www.eastsonline.co.nz/cart/42274191310905:1"}]}, {"id": "f5", "name": "Easts Heavy Duty Rope Halter", "short": "Heavy Duty Rope Halter", "category": "Saddlery", "img": "assets/p/heavy-duty-rope-halter-with-lead-ring.jpg", "url": "https://www.eastsonline.co.nz/products/heavy-duty-rope-halter-with-lead-ring", "price_min": 99.9, "price_max": 99.9, "dims": [{"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Full"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Colour", "hint": "As listed online. Want another colour? Tap Other.", "values": ["As pictured"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}], "products": ["Easts Heavy Duty Rope Halter - Full"], "variants": [{"o": {"size": "Full", "colour": "As pictured"}, "price": 99.9, "available": true, "title": "Easts Heavy Duty Rope Halter - Full", "img": "assets/p/heavy-duty-rope-halter-with-lead-ring.jpg", "url": "https://www.eastsonline.co.nz/products/heavy-duty-rope-halter-with-lead-ring?variant=39768376737849", "cart": "https://www.eastsonline.co.nz/cart/39768376737849:1"}]}, {"id": "f7", "name": "Easts Sweat Flaps", "short": "Sweat Flaps", "category": "Saddlery", "img": "assets/p/easts-sweat-flaps-small-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-sweat-flaps-small-1", "price_min": 149.9, "price_max": 179.9, "dims": [{"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Small", "Large"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Leather colour", "hint": "Colours our workshop uses. Not listed for this piece means custom.", "values": ["Brown", "Black", "Red Hide"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}], "products": ["Easts Sweat Flaps Large", "Easts Sweat Flaps Small"], "variants": [{"o": {"size": "Large", "colour": "Brown"}, "price": 179.9, "available": true, "title": "Easts Sweat Flaps Large - Large / Brown", "img": "assets/p/easts-sweat-flaps-large.jpg", "url": "https://www.eastsonline.co.nz/products/easts-sweat-flaps-large?variant=40731091927097", "cart": "https://www.eastsonline.co.nz/cart/40731091927097:1"}, {"o": {"size": "Small", "colour": "Brown"}, "price": 149.9, "available": true, "title": "Easts Sweat Flaps Small - Small / Brown", "img": "assets/p/easts-sweat-flaps-small-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-sweat-flaps-small-1?variant=43560581464121", "cart": "https://www.eastsonline.co.nz/cart/43560581464121:1"}]}, {"id": "f0", "name": "Easts Canvas Saddle Cloth", "short": "Canvas Saddle Cloth", "category": "Saddlery", "img": "assets/p/easts-canvas-saddle-cloth-xl-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-saddle-cloth-xl-1", "price_min": 168.0, "price_max": 269.0, "dims": [{"key": "style", "label": "Style", "hint": "Styles our workshop lists for this piece.", "values": ["Plain", "With pocket"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Medium", "Large"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Colour", "hint": "As listed online. Want another colour? Tap Other.", "values": ["Olive"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}], "products": ["Easts Canvas Pocket Saddle Cloth - Large - Olive", "Easts Canvas Saddle Cloth"], "variants": [{"o": {"style": "With pocket", "size": "Large", "colour": "Olive"}, "price": 269.0, "available": true, "title": "Easts Canvas Pocket Saddle Cloth - Large - Olive - L / Olive", "img": "assets/p/easts-canvas-pocket-saddle-cloth-large-olive.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-pocket-saddle-cloth-large-olive?variant=45801953263673", "cart": "https://www.eastsonline.co.nz/cart/45801953263673:1"}, {"o": {"style": "Plain", "size": "Medium", "colour": "Olive"}, "price": 168.0, "available": true, "title": "Easts Canvas Saddle Cloth - M / Olive", "img": "assets/p/easts-canvas-saddle-cloth-xl-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-saddle-cloth-xl-1?variant=31589266980982", "cart": "https://www.eastsonline.co.nz/cart/31589266980982:1"}, {"o": {"style": "Plain", "size": "Large", "colour": "Olive"}, "price": 189.0, "available": true, "title": "Easts Canvas Saddle Cloth - L / Olive", "img": "assets/p/easts-canvas-saddle-cloth-xl-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-saddle-cloth-xl-1?variant=31589267013750", "cart": "https://www.eastsonline.co.nz/cart/31589267013750:1"}]}, {"id": "f11", "name": "Easts Leg Straps", "short": "Leg Straps", "category": "Saddlery", "img": "assets/p/easts-front-leg-strap-leather-2.jpg", "url": "https://www.eastsonline.co.nz/products/easts-front-leg-strap-leather-2", "price_min": 199.9, "price_max": 289.0, "dims": [{"key": "style", "label": "Type", "hint": "Every option here is listed on our store.", "values": ["Figure 8 front leg strap", "Breaking-in back leg strap", "Front leg strap"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "colour", "label": "Leather colour", "hint": "Colours our workshop uses. Not listed for this piece means custom.", "values": ["As pictured", "Brown", "Black", "Red Hide"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}], "products": ["Easts Made Leather Figure 8 Front Leg Strap", "Easts Made Breaking in Back Leg Strap", "Easts Front Leg Strap Leather"], "variants": [{"o": {"style": "Figure 8 front leg strap", "colour": "Brown"}, "price": 219.0, "available": true, "title": "Easts Made Leather Figure 8 Front Leg Strap - Brown", "img": "assets/p/easts-made-leather-figure-8-front-leg-strap.jpg", "url": "https://www.eastsonline.co.nz/products/easts-made-leather-figure-8-front-leg-strap?variant=39365954535481", "cart": "https://www.eastsonline.co.nz/cart/39365954535481:1"}, {"o": {"style": "Breaking-in back leg strap", "colour": "As pictured"}, "price": 289.0, "available": true, "title": "Easts Made Breaking in Back Leg Strap", "img": "assets/p/easts-made-breaking-in-back-leg-strap.jpg", "url": "https://www.eastsonline.co.nz/products/easts-made-breaking-in-back-leg-strap?variant=44637476749369", "cart": "https://www.eastsonline.co.nz/cart/44637476749369:1"}, {"o": {"style": "Front leg strap", "colour": "As pictured"}, "price": 199.9, "available": true, "title": "Easts Front Leg Strap Leather", "img": "assets/p/easts-front-leg-strap-leather-2.jpg", "url": "https://www.eastsonline.co.nz/products/easts-front-leg-strap-leather-2?variant=44680344240185", "cart": "https://www.eastsonline.co.nz/cart/44680344240185:1"}]}, {"id": "f13", "name": "Easts Saddle", "short": "Easts Saddle", "category": "Saddlery", "img": "assets/p/east-saddle-rolled-cantle.jpg", "url": "https://www.eastsonline.co.nz/products/east-saddle-rolled-cantle", "price_min": 4650.0, "price_max": 4650.0, "dims": [{"key": "style", "label": "Model", "hint": "Every option here is listed on our store.", "values": ["Rolled cantle"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["As listed"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Colour", "hint": "As listed online. Want another colour? Tap Other.", "values": ["As pictured"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}], "products": ["Easts Saddle Rolled Cantle"], "variants": [{"o": {"style": "Rolled cantle", "size": "As listed", "colour": "As pictured"}, "price": 4650.0, "available": true, "title": "Easts Saddle Rolled Cantle", "img": "assets/p/east-saddle-rolled-cantle.jpg", "url": "https://www.eastsonline.co.nz/products/east-saddle-rolled-cantle?variant=31622655017078", "cart": "https://www.eastsonline.co.nz/cart/31622655017078:1"}]}, {"id": "f1", "name": "Easts Leather & Canvas Pouches", "short": "Leather & Canvas Pouches", "category": "Bags & pouches", "img": "assets/p/easts-canvas-rt-radio-transmission-pouch.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-rt-radio-transmission-pouch", "price_min": 89.9, "price_max": 139.9, "dims": [{"key": "style", "label": "Pouch", "hint": "Every option here is listed on our store.", "values": ["Dog control pouch (Dogtra Edge)", "Dog control pouch (Garmin Pro 70)", "Canvas RT (radio) pouch", "Safety alert pouch", "Notebook pouch with gusset", "Boning knife pouch", "Skinning knife pouch, no hood", "Skinning knife pouch, hooded", "Mobile phone pouch"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Large", "Wide", "As listed", "Large/Slim"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Colour", "hint": "As listed online. Want another colour? Tap Other.", "values": ["As pictured", "Brown", "Black"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}], "products": ["Easts Leather Dogtra Edge Dog Control Pouch", "Easts Leather Garmin Pro 70 Dog Control Pouch", "Easts Canvas RT (Radio Transmission) Pouch", "Easts Leather Safety Alert Pouch", "Easts Leather Notebook Pouch with Gusset - Wide", "Easts Leather Boning Knife Pouch", "Easts Leather Skinning Knife Pouch - No Hood", "Easts Leather Skinning Knife Pouch - Hooded", "Easts Leather Mobile Phone Pouch"], "variants": [{"o": {"style": "Dog control pouch (Dogtra Edge)", "size": "As listed", "colour": "As pictured"}, "price": 114.9, "available": false, "title": "Easts Leather Dogtra Edge Dog Control Pouch", "img": "assets/p/easts-leather-dogtra-edge-dog-control-pouch.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-dogtra-edge-dog-control-pouch?variant=31926487908470", "cart": "https://www.eastsonline.co.nz/cart/31926487908470:1"}, {"o": {"style": "Dog control pouch (Garmin Pro 70)", "size": "As listed", "colour": "As pictured"}, "price": 114.9, "available": false, "title": "Easts Leather Garmin Pro 70 Dog Control Pouch", "img": "assets/p/easts-leather-dog-control-pouch-garmin-type.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-dog-control-pouch-garmin-type?variant=31589334777974", "cart": "https://www.eastsonline.co.nz/cart/31589334777974:1"}, {"o": {"style": "Canvas RT (radio) pouch", "size": "As listed", "colour": "As pictured"}, "price": 89.9, "available": true, "title": "Easts Canvas RT (Radio Transmission) Pouch", "img": "assets/p/easts-canvas-rt-radio-transmission-pouch.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-rt-radio-transmission-pouch?variant=32041442410614", "cart": "https://www.eastsonline.co.nz/cart/32041442410614:1"}, {"o": {"style": "Safety alert pouch", "size": "Large", "colour": "As pictured"}, "price": 99.9, "available": true, "title": "Easts Leather Safety Alert Pouch - Large", "img": "assets/p/easts-safety-alert-pouch.jpg", "url": "https://www.eastsonline.co.nz/products/easts-safety-alert-pouch?variant=31589518344310", "cart": "https://www.eastsonline.co.nz/cart/31589518344310:1"}, {"o": {"style": "Safety alert pouch", "size": "Large/Slim", "colour": "As pictured"}, "price": 99.9, "available": true, "title": "Easts Leather Safety Alert Pouch - Large/Slim", "img": "assets/p/easts-safety-alert-pouch.jpg", "url": "https://www.eastsonline.co.nz/products/easts-safety-alert-pouch?variant=39698315149369", "cart": "https://www.eastsonline.co.nz/cart/39698315149369:1"}, {"o": {"style": "Notebook pouch with gusset", "size": "Wide", "colour": "As pictured"}, "price": 118.0, "available": false, "title": "Easts Leather Notebook Pouch with Gusset - Wide - Wide", "img": "assets/p/easts-leather-notebook-pouch-gusset-wide.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-notebook-pouch-gusset-wide?variant=31589330321526", "cart": "https://www.eastsonline.co.nz/cart/31589330321526:1"}, {"o": {"style": "Boning knife pouch", "size": "As listed", "colour": "As pictured"}, "price": 104.9, "available": true, "title": "Easts Leather Boning Knife Pouch", "img": "assets/p/easts-leather-boning-knife-pouch.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-boning-knife-pouch?variant=32864650002489", "cart": "https://www.eastsonline.co.nz/cart/32864650002489:1"}, {"o": {"style": "Skinning knife pouch, no hood", "size": "As listed", "colour": "As pictured"}, "price": 124.9, "available": true, "title": "Easts Leather Skinning Knife Pouch - No Hood", "img": "assets/p/easts-leather-skinning-knife-pouch-no-hood.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-skinning-knife-pouch-no-hood?variant=32041466429558", "cart": "https://www.eastsonline.co.nz/cart/32041466429558:1"}, {"o": {"style": "Skinning knife pouch, hooded", "size": "As listed", "colour": "Black"}, "price": 139.9, "available": true, "title": "Easts Leather Skinning Knife Pouch - Hooded - Black", "img": "assets/p/easts-leather-skinning-knife-pouch-hooded-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-skinning-knife-pouch-hooded-1?variant=39272372240441", "cart": "https://www.eastsonline.co.nz/cart/39272372240441:1"}, {"o": {"style": "Skinning knife pouch, hooded", "size": "As listed", "colour": "Brown"}, "price": 139.9, "available": true, "title": "Easts Leather Skinning Knife Pouch - Hooded - Brown", "img": "assets/p/easts-leather-skinning-knife-pouch-hooded-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-skinning-knife-pouch-hooded-1?variant=39272372273209", "cart": "https://www.eastsonline.co.nz/cart/39272372273209:1"}, {"o": {"style": "Mobile phone pouch", "size": "As listed", "colour": "As pictured"}, "price": 124.9, "available": false, "title": "Easts Leather Mobile Phone Pouch", "img": "assets/p/easts-leather-mobile-phone-pouch.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-mobile-phone-pouch?variant=43424109592633", "cart": "https://www.eastsonline.co.nz/cart/43424109592633:1"}]}, {"id": "f4", "name": "Easts Saddle Bags", "short": "Saddle Bags", "category": "Bags & pouches", "img": "assets/p/easts-canvas-saddle-bags-standard.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-saddle-bags-standard", "price_min": 250.0, "price_max": 459.0, "dims": [{"key": "style", "label": "Material", "hint": "Every option here is listed on our store.", "values": ["Leather", "Canvas", "Leather, satchel style"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["Standard", "Large", "XLarge"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}], "products": ["Easts Leather Saddle Bags - Large", "Easts Leather Saddle Bags - Standard", "Easts Canvas Saddle Bags - Large", "Easts Leather Satchel Style Saddle Bags - XLarge", "Easts Canvas Saddle Bags - Standard"], "variants": [{"o": {"style": "Leather", "size": "Large"}, "price": 399.0, "available": true, "title": "Easts Leather Saddle Bags - Large - Large", "img": "assets/p/easts-leather-saddle-bags-1.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-saddle-bags-1?variant=44119651385401", "cart": "https://www.eastsonline.co.nz/cart/44119651385401:1"}, {"o": {"style": "Leather", "size": "Standard"}, "price": 369.0, "available": true, "title": "Easts Leather Saddle Bags - Standard - Standard", "img": "assets/p/easts-leather-saddle-bags.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-saddle-bags?variant=32041532686454", "cart": "https://www.eastsonline.co.nz/cart/32041532686454:1"}, {"o": {"style": "Canvas", "size": "Large"}, "price": 290.0, "available": true, "title": "Easts Canvas Saddle Bags - Large - Large", "img": "assets/p/easts-canvas-saddle-bags-large.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-saddle-bags-large?variant=32041556639862", "cart": "https://www.eastsonline.co.nz/cart/32041556639862:1"}, {"o": {"style": "Leather, satchel style", "size": "XLarge"}, "price": 459.0, "available": true, "title": "Easts Leather Satchel Style Saddle Bags - XLarge - XLarge", "img": "assets/p/easts-leather-satchel-style-saddle-bags-xlarge.jpg", "url": "https://www.eastsonline.co.nz/products/easts-leather-satchel-style-saddle-bags-xlarge?variant=32041544384630", "cart": "https://www.eastsonline.co.nz/cart/32041544384630:1"}, {"o": {"style": "Canvas", "size": "Standard"}, "price": 250.0, "available": true, "title": "Easts Canvas Saddle Bags - Standard - Standard", "img": "assets/p/easts-canvas-saddle-bags-standard.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-saddle-bags-standard?variant=32041542385782", "cart": "https://www.eastsonline.co.nz/cart/32041542385782:1"}]}, {"id": "f12", "name": "Easts Leggings, Putties & Gaiters", "short": "Leggings, Putties & Gaiters", "category": "Leggings & putties", "img": "assets/p/easts-standard-putties.jpg", "url": "https://www.eastsonline.co.nz/products/easts-standard-putties", "price_min": 89.9, "price_max": 169.9, "dims": [{"key": "style", "label": "Type", "hint": "Every option here is listed on our store.", "values": ["Canvas leggings, wide", "Canvas leggings, regular", "Canvas gaiters", "Standard putties", "Premium canvas putties, leather reinforced"], "other_label": "Another style", "other_placeholder": "Describe the style you want", "swatch": false}, {"key": "size", "label": "Size", "hint": "Sizes listed online. Need another? Tap Other and give the measurements.", "values": ["71cm Long", "81cm Long", "As listed"], "other_label": "Other size", "other_placeholder": "e.g. Cob, Pony, or your measurements", "swatch": false}, {"key": "colour", "label": "Colour", "hint": "As listed online. Want another colour? Tap Other.", "values": ["As pictured"], "other_label": "Other colour", "other_placeholder": "Which colour?", "swatch": true}], "products": ["Easts Standard Canvas Leggins - Wide", "Easts Standard Canvas Leggins - Regular", "Easts Canvas Gaiters", "Easts Standard Putties", "Easts Premium Canvas Leather Reinforced Putties"], "variants": [{"o": {"style": "Canvas leggings, wide", "size": "71cm Long", "colour": "As pictured"}, "price": 159.9, "available": true, "title": "Easts Standard Canvas Leggins - Wide - 71cm Long", "img": "assets/p/easts-standard-canvas-leggins-wide.jpg", "url": "https://www.eastsonline.co.nz/products/easts-standard-canvas-leggins-wide?variant=41550521204793", "cart": "https://www.eastsonline.co.nz/cart/41550521204793:1"}, {"o": {"style": "Canvas leggings, wide", "size": "81cm Long", "colour": "As pictured"}, "price": 159.9, "available": true, "title": "Easts Standard Canvas Leggins - Wide - 81cm Long", "img": "assets/p/easts-standard-canvas-leggins-wide.jpg", "url": "https://www.eastsonline.co.nz/products/easts-standard-canvas-leggins-wide?variant=41550521237561", "cart": "https://www.eastsonline.co.nz/cart/41550521237561:1"}, {"o": {"style": "Canvas leggings, regular", "size": "71cm Long", "colour": "As pictured"}, "price": 159.9, "available": true, "title": "Easts Standard Canvas Leggins - Regular - 71cm Long", "img": "assets/p/easts-standard-canvas-leggins-regular.jpg", "url": "https://www.eastsonline.co.nz/products/easts-standard-canvas-leggins-regular?variant=41755918303289", "cart": "https://www.eastsonline.co.nz/cart/41755918303289:1"}, {"o": {"style": "Canvas leggings, regular", "size": "81cm Long", "colour": "As pictured"}, "price": 159.9, "available": true, "title": "Easts Standard Canvas Leggins - Regular - 81cm Long", "img": "assets/p/easts-standard-canvas-leggins-regular.jpg", "url": "https://www.eastsonline.co.nz/products/easts-standard-canvas-leggins-regular?variant=41550521106489", "cart": "https://www.eastsonline.co.nz/cart/41550521106489:1"}, {"o": {"style": "Canvas gaiters", "size": "As listed", "colour": "As pictured"}, "price": 169.9, "available": true, "title": "Easts Canvas Gaiters", "img": "assets/p/easts-canvas-gaiters.jpg", "url": "https://www.eastsonline.co.nz/products/easts-canvas-gaiters?variant=40780206866489", "cart": "https://www.eastsonline.co.nz/cart/40780206866489:1"}, {"o": {"style": "Standard putties", "size": "As listed", "colour": "As pictured"}, "price": 89.9, "available": true, "title": "Easts Standard Putties", "img": "assets/p/easts-standard-putties.jpg", "url": "https://www.eastsonline.co.nz/products/easts-standard-putties?variant=40780206440505", "cart": "https://www.eastsonline.co.nz/cart/40780206440505:1"}, {"o": {"style": "Premium canvas putties, leather reinforced", "size": "As listed", "colour": "As pictured"}, "price": 159.9, "available": true, "title": "Easts Premium Canvas Leather Reinforced Putties", "img": "assets/p/easts-premium-canvas-leather-reinforced-putties.jpg", "url": "https://www.eastsonline.co.nz/products/easts-premium-canvas-leather-reinforced-putties?variant=40780206374969", "cart": "https://www.eastsonline.co.nz/cart/40780206374969:1"}]}], "categories": ["Bridles & reins", "Breastplates & cruppers", "Saddlery", "Bags & pouches", "Leggings & putties"], "swatches": {"Brown": "#6B4226", "Black": "#1E1E1E", "Red Hide": "#8A3B26", "Olive": "#6B6B3A"}, "trust": ["Family-run since 1990", "Qualified saddler, 45+ years", "Made in Makaraka, Gisborne", "NZ Post, NZ-wide"], "pick_sub": "Our 50 workshop products, grouped into 15 pieces, at our online prices (read 29 Dec 2026). Listed options are ready to buy; anything else goes to the workshop as a custom quote.", "source_line": "Pieces, photos, sizes, colours and prices: eastsonline.co.nz/collections/easts-1, read 29 Dec 2026. Hours: your Get in touch page. Post: your Shipping & Returns page.", "about_facts": "Your Made By Easts collection lists 55 products; 50 of them are pieces from your workshop, and 44 of those come in just one size and one colour online. Prices read 29 Dec 2026.", "email": "sales@eastoutdoors.co.nz", "tel_href": "tel:+6468688479", "phone_display": "06 868 8479", "contact": [{"key": "call", "label": "Call the shop", "sub": "06 868 8479", "href": "tel:+6468688479"}, {"key": "email", "label": "Email us", "sub": "sales@eastoutdoors.co.nz", "href": "mailto:sales@eastoutdoors.co.nz"}, {"key": "hours", "label": "Open hours", "sub": "Mon-Fri 8am-5pm, Sat 9am-1pm", "href": "https://www.eastsonline.co.nz/pages/get-in-touch", "ext": true}, {"key": "shop", "label": "The full range", "sub": "eastsonline.co.nz", "href": "https://www.eastsonline.co.nz/collections/easts-1", "ext": true}], "delivery": [{"key": "courier", "label": "Post it to me (NZ Post)", "sub": "North and South Island, 3-5 business days; Express 1-2. New Zealand only."}, {"key": "pickup", "label": "Collect from the shop at Makaraka", "sub": "Open Mon-Fri 8am-5pm, Sat 9am-1pm."}], "hours": "Mon-Fri 8am-5pm, Sat 9am-1pm", "email_note": "Orders go to sales@eastoutdoors.co.nz, the address on your Shipping & Returns page. Your Get in touch page also lists a workshop & saddlery address; switching is one line."};
+(function(){
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const money = n => '$' + Number(n).toLocaleString('en-NZ',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S = {step:1, cat:'All', fam:null, sel:{}, other:{}, deliv:'courier', photos:0, ref:null};
+
+/* ---------- static bits ---------- */
+$('#trust').innerHTML = DATA.trust.map(t=>`<span>${esc(t)}</span>`).join('');
+$('#pickSub').textContent = DATA.pick_sub;
+$('#srcLine').innerHTML = esc(DATA.source_line);
+$('#aboutFacts').textContent = DATA.about_facts;
+$('#contact').innerHTML = DATA.contact.map(c=>`<a href="${esc(c.href)}" ${c.ext?'target="_blank" rel="noopener"':''} data-contact="${esc(c.key)}"><b>${esc(c.label)}</b><span>${esc(c.sub)}</span></a>`).join('');
+$('#callBtn').href = DATA.tel_href;
+$('#callBtn').textContent = 'Call the workshop: ' + DATA.phone_display;
+
+/* ---------- step 1 ---------- */
+const cats = ['All', ...DATA.categories];
+function drawCats(){
+  $('#cats').innerHTML = cats.map(c=>`<button class="cat ${c===S.cat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function drawGrid(){
+  const list = DATA.families.filter(f=>S.cat==='All'||f.category===S.cat);
+  $('#grid').innerHTML = list.map(f=>`
+    <button class="card" data-fam="${f.id}">
+      <div class="ph"><img src="${esc(f.img)}" alt="" loading="lazy"></div>
+      <div class="tx"><div class="nm">${esc(f.short)}</div>
+      <div class="pr">${f.variants.length>1||f.price_min!==f.price_max?'from ':''}<b>${money(f.price_min)}</b></div>
+      <div class="ln">${f.variants.length} listed &middot; more by quote</div></div>
+    </button>`).join('');
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]'); if(!b) return; S.cat=b.dataset.cat; drawCats(); drawGrid();});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-fam]'); if(!b) return; pickFamily(b.dataset.fam); go(2);});
+
+/* ---------- step 2 ---------- */
+function famById(id){return DATA.families.find(f=>f.id===id)}
+function pickFamily(id){
+  const f = famById(id); S.fam = f; S.sel = {}; S.other = {}; S.last = null; S.alt = null;
+  const v0 = f.variants.slice().sort((a,b)=>a.price-b.price)[0];
+  f.dims.forEach(d=>{S.sel[d.key] = v0.o[d.key];});
+}
+const isOther = v => v === '__other__';
+function exact(){
+  const f=S.fam; if(f.dims.some(d=>isOther(S.sel[d.key]))) return null;
+  return f.variants.find(v=>f.dims.every(d=>v.o[d.key]===S.sel[d.key])) || null;
+}
+function chipListed(dk,val){
+  const f=S.fam;
+  return f.variants.some(v=>v.o[dk]===val && f.dims.every(d=>d.key===dk || isOther(S.sel[d.key]) || v.o[d.key]===S.sel[d.key]));
+}
+function anyListed(dk,val){return S.fam.variants.some(v=>v.o[dk]===val)}
+function bestWith(dk,val){
+  const f=S.fam; let best=null, bs=-1;
+  f.variants.forEach(v=>{ if(v.o[dk]!==val) return; let sc=0; f.dims.forEach(d=>{ if(d.key!==dk && v.o[d.key]===S.sel[d.key]) sc += (d.key==='size'?3:1); });
+    if(sc>bs || (sc===bs && v.price<best.price)){best=v; bs=sc;} });
+  return best;
+}
+function closest(){
+  const f=S.fam; let best=null, bestScore=-1;
+  f.variants.forEach(v=>{
+    let sc=0; f.dims.forEach((d,i)=>{ if(v.o[d.key]===S.sel[d.key]) sc += (d.key==='size'?4:2); });
+    if(sc>bestScore || (sc===bestScore && v.price<best.price)){best=v;bestScore=sc;}
+  });
+  return best;
+}
+function drawPiece(){
+  const f=S.fam; const cur = priceState().v;
+  $('#pieceHead').innerHTML = `<img src="${esc(cur.img||f.img)}" alt="" id="pieceImg"><div><div class="nm">${esc(f.name)}</div>
+    <div class="meta">${f.variants.length} listed ${f.variants.length===1?'option':'options'} &middot; ${f.price_min===f.price_max?money(f.price_min):money(f.price_min)+' to '+money(f.price_max)} NZD</div>
+    <a href="${esc(f.url)}" target="_blank" rel="noopener">See it on eastsonline.co.nz</a></div>`;
+}
+function drawOpts(){
+  const f=S.fam;
+  $('#opts').innerHTML = f.dims.map((d,i)=>{
+    const chips = d.values.map(val=>{
+      const listedNow = chipListed(d.key,val), listedAny = anyListed(d.key,val);
+      const on = S.sel[d.key]===val;
+      const sw = d.swatch && DATA.swatches[val] ? `<span class="sw" style="background:${DATA.swatches[val]}"></span>` : '';
+      const tag = listedAny ? '' : '<span class="tag">custom</span>';
+      return `<button class="chip ${listedAny?'':'custom'} ${on?'on':''}" data-dim="${d.key}" data-val="${esc(val)}">${sw}${esc(val)}${tag}</button>`;
+    }).join('');
+    const otherOn = isOther(S.sel[d.key]);
+    return `<div class="opt"><h3>2.${i+1} ${esc(d.label)}</h3><p class="hint">${esc(d.hint)}</p>
+      <div class="chips">${chips}<button class="chip custom ${otherOn?'on':''}" data-dim="${d.key}" data-val="__other__">${esc(d.other_label)}<span class="tag">custom</span></button></div>
+      <div class="other-in ${otherOn?'show':''}"><label class="field" style="margin:0"><input data-other="${d.key}" placeholder="${esc(d.other_placeholder)}" value="${esc(S.other[d.key]||'')}"></label></div></div>`;
+  }).join('');
+}
+function priceState(){
+  const v = exact();
+  if(v) return {listed:v.available, soldout:!v.available, v, amount:v.price};
+  const c = closest();
+  return {listed:false, soldout:false, v:c, amount:c.price};
+}
+function stateWord(p){ return p.listed ? 'listed on the store' : (p.soldout ? 'listed, sold out online today' : 'custom, final price confirmed by the workshop'); }
+function selText(d){ const val=S.sel[d.key]; return isOther(val) ? ('Other: ' + (S.other[d.key]||'(details to follow)')) : val; }
+function drawPrice(){
+  const p = priceState(), f=S.fam;
+  if(p.listed){
+    $('#price').innerHTML = `<div class="row"><div class="amt">${money(p.amount)}<small>NZD</small></div><span class="pill ok">&#10003; Listed in our range</span></div>
+      <div class="note">This exact piece is on our store today. Buy it online now, or send it to the workshop with your note.</div>
+      <div class="buy"><a href="${esc(p.v.cart)}" target="_blank" rel="noopener" data-buy="1" style="background:var(--ink);color:#fff">Buy it online now</a><a href="${esc(p.v.url)}" target="_blank" rel="noopener">See this option</a></div>`;
+  } else if(p.soldout){
+    $('#price').innerHTML = `<div class="row"><div class="amt">${money(p.amount)}<small>NZD</small></div><span class="pill cu">Sold out online</span></div>
+      <div class="note">Listed at this price, but sold out online today. Send it to the workshop and they will tell you when it can be ready.</div>`;
+  } else {
+    const base = f.dims.map(d=>d.label + ' ' + p.v.o[d.key]).join(', ');
+    let alt = '';
+    if(S.last && !isOther(S.last.val) && anyListed(S.last.dk, S.last.val)){
+      const a = bestWith(S.last.dk, S.last.val);
+      if(a){ S.alt = a; const diff = f.dims.filter(d=>d.key!==S.last.dk && a.o[d.key]!==S.sel[d.key]).map(d=>(d.key==='fittings'? a.o[d.key]+' fittings' : (d.key==='style'? a.o[d.key]+' style' : a.o[d.key])));
+        alt = `<div class="alt"><span>${esc(S.last.val)} is listed ready-made${diff.length?' in '+esc(diff.join(', ')):''}, ${money(a.price)}.</span><button data-alt="1">Use it</button></div>`; }
+    }
+    $('#price').innerHTML = `<div class="row"><div class="amt"><span style="font-size:15px;font-family:var(--sans);color:var(--ink-2)">from </span>${money(p.amount)}<small>NZD</small></div><span class="pill cu">Custom: quote please</span></div>
+      <div class="note">Starting from the closest listed piece (${esc(base)}). Final price confirmed by the workshop.</div>${alt}`;
+  }
+  const pi=$('#pieceImg'); if(pi && p.v.img && pi.getAttribute('src')!==p.v.img) pi.src=p.v.img;
+  $('#barName').textContent = f.short + ' · ' + f.dims.map(selText).join(', ');
+  $('#barPrice').textContent = (p.listed||p.soldout?'':'from ') + money(p.amount) + ' NZD' + (p.listed?' · listed':(p.soldout?' · sold out online':' · custom, quote'));
+}
+$('#opts').addEventListener('click',e=>{
+  const b=e.target.closest('[data-dim]'); if(!b) return;
+  S.sel[b.dataset.dim]=b.dataset.val; S.last={dk:b.dataset.dim, val:b.dataset.val}; drawOpts(); drawPrice();
+  if(isOther(b.dataset.val)){ const i=$(`[data-other="${b.dataset.dim}"]`); if(i) i.focus(); }
+});
+$('#price').addEventListener('click',e=>{ if(!e.target.closest('[data-alt]') || !S.alt) return; S.fam.dims.forEach(d=>{S.sel[d.key]=S.alt.o[d.key];}); S.last=null; drawOpts(); drawPrice(); toast('Switched to the listed one'); });
+$('#opts').addEventListener('input',e=>{const i=e.target.closest('[data-other]'); if(!i) return; S.other[i.dataset.other]=i.value; drawPrice();});
+
+/* ---------- step 3 ---------- */
+function drawDeliv(){
+  $('#deliv').innerHTML = DATA.delivery.map(d=>`<button class="radio ${S.deliv===d.key?'on':''}" data-deliv="${d.key}"><span class="dot"></span><span><b>${esc(d.label)}</b><small>${esc(d.sub)}</small></span></button>`).join('');
+  $('#townWrap').classList.toggle('hide', S.deliv!=='courier');
+}
+$('#deliv').addEventListener('click',e=>{const b=e.target.closest('[data-deliv]'); if(!b) return; S.deliv=b.dataset.deliv; drawDeliv();});
+$('#fPhoto').addEventListener('change',e=>{
+  const files=[...e.target.files].slice(0,4); S.photos=files.length;
+  $('#thumbs').innerHTML=''; files.forEach(f=>{const u=URL.createObjectURL(f); const im=document.createElement('img'); im.src=u; im.alt=''; $('#thumbs').appendChild(im);});
+});
+$('#toReview').addEventListener('click',()=>{
+  const name=$('#fName').value.trim(), ph=$('#fPhone').value.trim(), em=$('#fEmail').value.trim();
+  if(!name){toast('Please add your name'); $('#fName').focus(); return;}
+  if(!ph && !em){toast('Add a phone or an email'); $('#fPhone').focus(); return;}
+  go(4);
+});
+
+/* ---------- step 4 ---------- */
+function makeRef(){
+  const d=new Date(); const p=n=>String(n).padStart(2,'0');
+  return 'EW-' + p(d.getDate()) + p(d.getMonth()+1) + '-' + String(Math.floor(1000+Math.random()*9000));
+}
+function orderLines(){
+  const f=S.fam, p=priceState();
+  const L=[];
+  L.push(['Piece', f.name]);
+  f.dims.forEach(d=>{
+    const val=S.sel[d.key]; let st;
+    if(isOther(val)) st='custom'; else st = anyListed(d.key,val) ? 'in our range' : 'custom';
+    L.push([d.label, selText(d), st]);
+  });
+  L.push([p.listed||p.soldout?'Price':'Starting price', (p.listed||p.soldout?'':'from ') + money(p.amount) + ' NZD', stateWord(p)]);
+  return L;
+}
+function custLines(){
+  const L=[];
+  L.push(['Name', $('#fName').value.trim()]);
+  const ph=$('#fPhone').value.trim(), em=$('#fEmail').value.trim();
+  if(ph) L.push(['Phone', ph]); if(em) L.push(['Email', em]);
+  const d = DATA.delivery.find(x=>x.key===S.deliv);
+  L.push(['Delivery', d.label + (S.deliv==='courier' && $('#fTown').value.trim() ? ' to ' + $('#fTown').value.trim() : '')]);
+  const n=$('#fNote').value.trim(); if(n) L.push(['Note', n]);
+  if(S.photos) L.push(['Photos', S.photos + ' to attach']);
+  return L;
+}
+function orderText(){
+  const p=priceState();
+  const a=[]; a.push('Hi Easts workshop,',''); a.push((p.listed?'I would like to order this piece:':(p.soldout?'I would like to order this piece (sold out online):':'I would like a quote for this custom piece:')));
+  orderLines().forEach(([k,v,st])=>a.push(k + ': ' + v + (st ? ' (' + st + ')' : '')));
+  a.push('');
+  custLines().forEach(([k,v])=>a.push(k + ': ' + v));
+  if(S.photos) a.push('', 'I will attach my photo' + (S.photos>1?'s':'') + ' to this email.');
+  a.push('', 'Order ref: ' + S.ref + ' (sent from the Build it with Easts page)');
+  if(!p.listed) a.push('Listed option this starts from: ' + p.v.url);
+  else a.push('Store link: ' + p.v.url);
+  return a.join('\n');
+}
+function subject(){const p=priceState(); return (p.listed?'Order: ':(p.soldout?'Order request: ':'Custom order quote: ')) + S.fam.short + ' (' + S.fam.dims.map(selText).join(', ') + ') ' + S.ref;}
+function drawTicket(){
+  const p=priceState();
+  const rows = orderLines().map(([k,v,st])=>`<div class="trow"><span class="k">${esc(k)}</span><span class="v">${esc(v)}${st?`<small>${esc(st)}</small>`:''}</span></div>`).join('');
+  const crow = custLines().map(([k,v])=>`<div class="trow"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('');
+  $('#ticket').innerHTML = `<div class="th"><img src="assets/easts-logo.png" alt="Easts"><div class="ref">WORKSHOP ORDER<br>${esc(S.ref)}</div></div>
+    <div class="tb">${rows}</div><div class="tb" style="background:#FCFBF9;border-top:1px solid var(--line)">${crow}</div>
+    <div class="tf">${p.listed?'Listed piece: the store price applies.':(p.soldout?'Listed piece, sold out online: the workshop replies with timing.':'Custom piece: the workshop confirms the final price before making it.')}</div>`;
+  const mailto = 'mailto:' + DATA.email + '?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(orderText());
+  $('#sendMail').href = mailto;
+  const b=$('#buyOnline'); if(p.listed){b.classList.remove('hide'); b.href=p.v.cart;} else b.classList.add('hide');
+  $('#howMid').textContent = p.listed ? 'They reply to confirm your order.' : (p.soldout ? 'They reply with when it can be ready.' : 'They reply to confirm the final price.');
+  $('#howLast').textContent = S.deliv==='pickup' ? 'Collect it from the shop at Makaraka.' : 'It comes to you with NZ Post.';
+  $('#mailPreview').innerHTML = `<div class="mh"><b>To:</b> ${esc(DATA.email)}<br><b>Subject:</b> ${esc(subject())}</div><pre>${esc(orderText())}</pre><div class="mh" style="border-top:1px solid var(--line);border-bottom:0">${esc(DATA.email_note)}</div>`;
+}
+$('#copyBtn').addEventListener('click',async()=>{
+  const t = subject() + '\n\n' + orderText();
+  try{ await navigator.clipboard.writeText(t); toast('Order copied'); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('Order copied');}catch(_){toast('Copy not allowed here');} ta.remove(); }
+});
+
+/* ---------- nav ---------- */
+function go(n){
+  n = Number(n);
+  if(n>=2 && !S.fam){ n=1; }
+  if(n===4){
+    const name=$('#fName').value.trim(), ph=$('#fPhone').value.trim(), em=$('#fEmail').value.trim();
+    if(!name){ n=3; setTimeout(()=>{toast('Please add your name'); $('#fName').focus();},0); }
+    else if(!ph && !em){ n=3; setTimeout(()=>{toast('Add a phone or an email'); $('#fPhone').focus();},0); }
+  }
+  S.step=n;
+  ['s1','s2','s3','s4'].forEach((id,i)=>$('#'+id).classList.toggle('hide', i+1!==n));
+  $$('#steps .st').forEach((b,i)=>{b.classList.toggle('on', i+1===n); b.classList.toggle('done', i+1<n);});
+  if(n===2){ drawPiece(); drawOpts(); drawPrice(); }
+  if(n===3){ drawDeliv(); drawPrice(); }
+  if(n===4){ if(!S.ref) S.ref=makeRef(); drawTicket(); }
+  const bar=$('#bar'); bar.classList.toggle('hide', !(n===2||n===3));
+  $('#barBtn').textContent = n===2 ? 'Next: details' : 'Review order';
+  $('#contactSec').classList.toggle('hide', n===2||n===3);
+  $('#contact').classList.toggle('hide', n===2||n===3);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+$('#barBtn').addEventListener('click',()=>{ if(S.step===2) go(3); else $('#toReview').click(); });
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(!b) return; go(b.dataset.go);});
+function toast(t){const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1800);}
+$('#aboutBtn').addEventListener('click',()=>$('#aboutScrim').classList.add('show'));
+$('#aboutClose').addEventListener('click',()=>$('#aboutScrim').classList.remove('show'));
+$('#aboutScrim').addEventListener('click',e=>{if(e.target.id==='aboutScrim') e.currentTarget.classList.remove('show');});
+window.__easts = {S, go, pickFamily, orderText, subject};
+drawCats(); drawGrid();
+})();
+</script>
+</body>
+</html>
