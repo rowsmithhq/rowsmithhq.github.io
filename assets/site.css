@@ -163,7 +163,7 @@ footer small{color:#93a8c6;font-size:13.5px;line-height:1.5}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js .rv{opacity:1;transform:none}
 }
-/* n2 (Om 23947): AFTER pill above the slider line; Get one like this; proof tiles; form states */
+/* n2 (23947): AFTER pill above the slider line; Get one like this; proof tiles; form states */
 .ba .bar{z-index:2}.ba .tag{z-index:3}
 .getone{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:13px;background:var(--green);color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(17,134,91,.7);transition:transform .2s,background .2s}
 .getone svg{width:16px;height:16px;flex:none}
