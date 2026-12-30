@@ -184,6 +184,7 @@ footer small{color:#93a8c6;font-size:13.5px;line-height:1.5}
 .dev b{color:var(--ink)}
 .dev a{color:var(--ink);font-weight:650;text-underline-offset:3px}
 .hp{display:none!important}
+#askform{scroll-margin-top:84px}
 .btn:disabled{opacity:.65;cursor:progress;transform:none}
 .note.err{color:#b42318;font-weight:600}
 .note a{color:var(--ink);font-weight:800;text-underline-offset:3px;overflow-wrap:anywhere}

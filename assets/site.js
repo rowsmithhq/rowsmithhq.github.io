@@ -183,7 +183,7 @@
       if (!b) return;
       e.preventDefault();
       fKind.value = b.getAttribute("data-kind") || ""; saveDraft();
-      $("ask").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       fKind.classList.add("filled"); setTimeout(function () { fKind.classList.remove("filled"); }, 2200);
       say(["Kind of work filled in: " + fKind.value + ". Add your name, email and one line, then send."], "ok");
       if (history.replaceState) history.replaceState(null, "", "#ask");
