@@ -6,14 +6,14 @@ Rowsmith HQ builds whatever a business needs. Examples: 3D floor plans from a sk
 
 ## How it works
 
-1. Tell us: one message with your business name and what you need (Instagram DM or email). No call needed.
+1. Tell us: one message with your business name and what you need (the form on the site or an Instagram DM). No call needed.
 2. Free sample in hours: we make a real first piece of the work for that business, free.
 3. Pay only if you love it: if you love the sample, we agree the price for the rest; if not, you pay nothing.
 
 ## Contact
 
 - Instagram: https://www.instagram.com/rowsmithhq/ (message: https://ig.me/m/rowsmithhq)
-- Email: talentrixai@gmail.com
+- Site form: https://rowsmithhq.github.io/#ask (we reply to the email you give)
 - Everything happens by message; we do not need calls.
 
 ## Samples
@@ -22,7 +22,7 @@ The before/after samples on the site use demo brands we invented to show our wor
 
 ## Rowsmith HQ links
 
-- [Rowsmith HQ site](https://rowsmithhq.github.io/): the open promise, demo before/after samples, how it works, and a box that turns two lines into a ready email or Instagram message
+- [Rowsmith HQ site](https://rowsmithhq.github.io/): the open promise, demo before/after samples, how it works, and a short form that sends your task straight to us
 - [Rowsmith HQ on Instagram](https://www.instagram.com/rowsmithhq/): every demo post
 - [Live replay of a recorded multi-agent run](https://rowsmithhq.github.io/agent-orchestra/replay.html)
 - [Agent Orchestra on GitHub](https://github.com/rowsmithhq/agent-orchestra): open-source multi-agent demo

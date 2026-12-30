@@ -1,7 +1,6 @@
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var MAIL = "talentrixai@gmail.com";
   var IG = "https://ig.me/m/rowsmithhq";
 
   /* header border once the page scrolls */
@@ -90,6 +89,7 @@
         imgB.alt = t.getAttribute("data-b"); imgA.alt = t.getAttribute("data-a");
         capT.innerHTML = "<b>" + t.getAttribute("data-brand") + ".</b> " + t.getAttribute("data-cap");
         ba.setAttribute("aria-label", t.textContent + " before and after");
+        var g1 = document.getElementById("getone"); if (g1) g1.setAttribute("data-kind", t.getAttribute("data-kind") || t.textContent);
       };
       Promise.all([nb.decode ? nb.decode() : 0, na.decode ? na.decode() : 0]).then(go, go);
     };
@@ -106,14 +106,30 @@
     ["pointerenter", "touchstart", "focusin"].forEach(function (ev) { tl.addEventListener(ev, w1, { passive: true }); });
   }
 
-  /* "Tell us your task": two fields become a ready email or Instagram message. No server. */
+  /* "Tell us your task": the form sends straight to our inbox (Web3Forms, JSON).
+     The draft stays in this browser until it sends; if the send fails, one tap to Instagram. No address shown. */
+  var IGP = "https://instagram.com/rowsmithhq";
   var form = document.getElementById("askform");
   if (form) {
-    var bn = document.getElementById("bn"), need = document.getElementById("need"), note = document.getElementById("note");
-    var say = function (msg, ok) { note.textContent = msg; note.classList.toggle("ok", !!ok); };
+    var $ = function (id) { return document.getElementById(id); };
+    var fName = $("fname"), fEmail = $("femail"), fKind = $("fkind"), fMsg = $("fmsg"), note = $("note"), send = $("send");
+    var fields = [fName, fEmail, fKind, fMsg], DK = "rowsmith_draft_v1";
+    var store = {
+      get: function () { try { return JSON.parse(localStorage.getItem(DK) || "null"); } catch (x) { return null; } },
+      set: function (v) { try { localStorage.setItem(DK, JSON.stringify(v)); } catch (x) {} },
+      clear: function () { try { localStorage.removeItem(DK); } catch (x) {} }
+    };
+    var saveDraft = function () { var d = {}; fields.forEach(function (f) { d[f.name] = f.value; }); store.set(d); };
+    var d0 = store.get();
+    if (d0) fields.forEach(function (f) { if (typeof d0[f.name] === "string" && !f.value) f.value = d0[f.name].slice(0, f.maxLength > 0 ? f.maxLength : 3000); });
+    fields.forEach(function (f) { f.addEventListener("input", saveDraft); });
+    var say = function (parts, cls) {
+      note.textContent = ""; note.className = "note" + (cls ? " " + cls : "");
+      parts.forEach(function (p) { note.appendChild(typeof p === "string" ? document.createTextNode(p) : p); });
+    };
     var text = function () {
-      var n = bn.value.trim(), w = need.value.trim();
-      return "Hi Rowsmith HQ!" + (n ? " We are " + n + "." : "") + (w ? "\nWhat we need: " + w : "\nWhat we need: ") + "\nCan you make a free sample first?";
+      var n = fName.value.trim(), k = fKind.value.trim(), w = fMsg.value.trim();
+      return "Hi Rowsmith HQ!" + (n ? " We are " + n + "." : "") + (k ? "\nKind of work: " + k : "") + "\nWhat we need: " + w + "\nCan you make a free sample first?";
     };
     var copy = function (s) {
       if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s);
@@ -123,21 +139,54 @@
         try { document.execCommand("copy") ? ok() : no(); } catch (x) { no(x); } document.body.removeChild(ta);
       });
     };
+    var igLink = function () {
+      var a = document.createElement("a"); a.href = IGP; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Message us on Instagram (@rowsmithhq)";
+      a.addEventListener("click", function () { copy(text()).then(null, function () {}); });
+      return a;
+    };
+    var label = send.querySelector("span");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var n = bn.value.trim();
-      var subject = "Free sample request" + (n ? ": " + n : "");
-      location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text() + "\n\n");
-      say("Your email app should open now with the message ready. Just press send.", true);
+      if (send.disabled) return;
+      var name = fName.value.trim(), kind = fKind.value.trim(), email = fEmail.value.trim();
+      form.elements.subject.value = ("SITE ENQUIRY: " + (kind || "a task") + " from " + name).slice(0, 300);
+      var body = {};
+      new FormData(form).forEach(function (v, k) { body[k] = typeof v === "string" ? v.trim() : v; });
+      saveDraft();
+      send.disabled = true; form.setAttribute("aria-busy", "true"); label.textContent = "Sending...";
+      say(["Sending your task..."]);
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      var reset = function () { clearTimeout(timer); send.disabled = false; form.removeAttribute("aria-busy"); label.textContent = "Send my task"; };
+      fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) {
+          return r.json().then(null, function () { return {}; }).then(function (j) { if (!r.ok || !j || j.success !== true) throw new Error("send " + r.status); return j; });
+        })
+        .then(function () {
+          reset(); store.clear(); form.reset();
+          say(["Thank you" + (name ? ", " + name : "") + "! Your request" + (kind ? " for “" + kind + "”" : "") + " is in. We reply to " + email + " with your free sample."], "ok");
+        }, function () {
+          reset();
+          say(["It did not send, but your words are kept here. Send them to us on Instagram instead: ", igLink()], "err");
+        });
     });
-    document.getElementById("dm").addEventListener("click", function () {
-      var s = text(), w = window.open(IG, "_blank", "noopener");
-      copy(s).then(function () { say("Copied. Paste it in the Instagram chat that just opened.", true); },
-        function () { say("Instagram is opening. Type: " + s.replace(/\n/g, " "), false); });
-      if (!w) location.href = IG;
+    $("dm").addEventListener("click", function () {
+      var s = text(), w = window.open(IGP, "_blank", "noopener");
+      copy(s).then(function () { say(["Copied. Paste it in the Instagram chat that just opened."], "ok"); },
+        function () { say(["Instagram is opening. Type: " + s.replace(/\n/g, " ")]); });
+      if (!w) location.href = IGP;
     });
-    document.getElementById("copymail").addEventListener("click", function () {
-      copy(MAIL).then(function () { say("Email address copied: " + MAIL, true); }, function () { say("Our email: " + MAIL, false); });
+    /* "Get one like this": fills in the kind of work and brings the form into view */
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest(".getone") : null;
+      if (!b) return;
+      e.preventDefault();
+      fKind.value = b.getAttribute("data-kind") || ""; saveDraft();
+      $("ask").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      fKind.classList.add("filled"); setTimeout(function () { fKind.classList.remove("filled"); }, 2200);
+      say(["Kind of work filled in: " + fKind.value + ". Add your name, email and one line, then send."], "ok");
+      if (history.replaceState) history.replaceState(null, "", "#ask");
     });
   }
 })();

@@ -163,3 +163,29 @@ footer small{color:#93a8c6;font-size:13.5px;line-height:1.5}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js .rv{opacity:1;transform:none}
 }
+/* n2 (Om 23947): AFTER pill above the slider line; Get one like this; proof tiles; form states */
+.ba .bar{z-index:2}.ba .tag{z-index:3}
+.getone{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:13px;background:var(--green);color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(17,134,91,.7);transition:transform .2s,background .2s}
+.getone svg{width:16px;height:16px;flex:none}
+.getone:hover{background:#0e7650;transform:translateY(-1px)}
+.cap .getone{margin-left:auto}
+.igp{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:14px}
+.ig{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+.duo{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:14px;overflow:hidden;background:var(--line)}
+.duo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#eef2f8}
+.duo .tag{position:absolute;top:8px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;pointer-events:none}
+.duo .tb{left:8px;background:rgba(255,255,255,.94);color:var(--ink);border:1px solid var(--line)}
+.duo .ta{left:calc(50% + 10px);background:var(--navy);color:#fff}
+.igc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 2px}
+.igc p{margin:0;font-size:15px;color:var(--muted)}
+.igc b{color:var(--ink)}
+.proof2{display:grid;gap:14px}
+.dev{margin:20px 0 0;font-size:14px;line-height:1.75;color:var(--muted)}
+.dev b{color:var(--ink)}
+.dev a{color:var(--ink);font-weight:650;text-underline-offset:3px}
+.hp{display:none!important}
+.btn:disabled{opacity:.65;cursor:progress;transform:none}
+.note.err{color:#b42318;font-weight:600}
+.note a{color:var(--ink);font-weight:800;text-underline-offset:3px;overflow-wrap:anywhere}
+.form input.filled{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(17,134,91,.16)}
+@media (min-width:640px){.igp{grid-template-columns:repeat(2,1fr)}.proof2{grid-template-columns:repeat(2,1fr)}}
