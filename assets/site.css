@@ -190,3 +190,7 @@ footer small{color:#93a8c6;font-size:13.5px;line-height:1.5}
 .note a{color:var(--ink);font-weight:800;text-underline-offset:3px;overflow-wrap:anywhere}
 .form input.filled{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(17,134,91,.16)}
 @media (min-width:640px){.igp{grid-template-columns:repeat(2,1fr)}.proof2{grid-template-columns:repeat(2,1fr)}}
+/* fix 23947n2: hidden means hidden; slider knob stays inside the frame at any position (--pn set by site.js) */
+[hidden]{display:none!important}
+.ba{container-type:inline-size}
+.ba .knob{translate:clamp(calc(28px - var(--pn,50) * 1cqw), 0px, calc(100cqw - 28px - var(--pn,50) * 1cqw)) 0}

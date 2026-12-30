@@ -1,3 +1,5 @@
+/* JS on: show the copy-then-Instagram button and the draft line (hidden with JS off). */
+(function(){function u(){var a=document.getElementById("dm"),b=document.getElementById("draftnote");if(a)a.hidden=false;if(b)b.hidden=false;}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",u);else u();})();
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,7 +28,7 @@
     var pos = 50, raf = 0, hinting = false, dragging = false;
     var set = function (p) {
       pos = Math.max(0, Math.min(100, p));
-      ba.style.setProperty("--pos", pos + "%");
+      ba.style.setProperty("--pos", pos + "%");ba.style.setProperty("--pn", parseFloat(pos + "%"));
       range.value = Math.round(pos);
       range.setAttribute("aria-valuetext", Math.round(pos) + "% before shown");
     };
@@ -108,7 +110,7 @@
 
   /* "Tell us your task": the form sends straight to our inbox (Web3Forms, JSON).
      The draft stays in this browser until it sends; if the send fails, one tap to Instagram. No address shown. */
-  var IGP = "https://instagram.com/rowsmithhq";
+  var IGP = "https://ig.me/m/rowsmithhq";
   var form = document.getElementById("askform");
   if (form) {
     var $ = function (id) { return document.getElementById(id); };

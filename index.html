@@ -187,16 +187,16 @@
    <label for="femail">Your email, for our reply</label>
    <input id="femail" name="email" type="email" maxlength="200" autocomplete="email" required placeholder="you@example.com">
    <label for="fkind">Kind of work</label>
-   <input id="fkind" name="kind" type="text" maxlength="200" list="kinds" placeholder="Example: a menu, a 3D plan, a website">
+   <input id="fkind" name="kind" type="text" maxlength="200" list="kinds" placeholder="Example: menu or website">
    <datalist id="kinds"><option value="3D floor plan"><option value="Menu design"><option value="Website"><option value="Ad design"><option value="Lead list"><option value="AI reply bot"><option value="Automation"><option value="Something else"></datalist>
    <label for="fmsg">What do you need built?</label>
    <textarea id="fmsg" name="message" rows="4" maxlength="3000" required placeholder="Example: a new menu with our prices, ready to print."></textarea>
    <div class="row">
     <button class="btn primary" type="submit" id="send"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Send my task</span></button>
-    <button class="btn ghost" type="button" id="dm"><svg aria-hidden="true"><use href="#i-ig"/></svg>Copy, then open Instagram</button>
+    <button class="btn ghost" type="button" id="dm" hidden><svg aria-hidden="true"><use href="#i-ig"/></svg>Copy, then open Instagram</button>
    </div>
-   <p class="note" id="note" role="status" aria-live="polite">We reply to your email with your free sample. Your draft stays in this browser until it sends.</p>
-   <noscript><p class="note">Prefer Instagram? <a href="https://instagram.com/rowsmithhq">Message us on Instagram at @rowsmithhq</a>.</p></noscript>
+   <p class="note" id="note" role="status" aria-live="polite">We reply to your email with your free sample.<span id="draftnote" hidden> Your draft stays in this browser until it sends.</span></p>
+   <noscript><p class="note">Prefer Instagram? <a href="https://ig.me/m/rowsmithhq">Message us on Instagram at @rowsmithhq</a>.</p></noscript>
   </form>
  </div>
 </section>
